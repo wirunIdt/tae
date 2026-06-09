@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reported Speech Analytical Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --brand-primary: #2563eb;
+    --brand-secondary: #4f46e5;
+    --brand-light: #eff6ff;
+    --success: #10b981;
+    --success-light: #ecfdf5;
+    --error: #ef4444;
+    --error-light: #fef2f2;
+    --border-color: #e2e8f0;
+    --panel-bg: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Anuphan', 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  /* Navbar Layout */
+  .top-navbar {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 18px 24px;
+    border-bottom: 2px solid #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .nav-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-badge {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  /* PREMIUM NAME HIGHLIGHT STYLE (NAVBAR) */
+  .developer-meta {
+    font-size: 14px;
+    color: #f1f5f9;
+    font-weight: 600;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 2px solid #2563eb;
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.4); /* Glowing Effect */
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .highlighted-name-gold {
+    color: #facc15 !important; /* Bright Gold Color */
+    font-weight: 800;
+    font-size: 15px;
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+    margin-left: 4px;
+  }
+
+  /* NAME HIGHLIGHT STYLE (LIGHT BACKGROUNDS) */
+  .highlighted-name-badge {
+    color: #1e40af !important;
+    background-color: #dbeafe !important;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1px solid #bfdbfe;
+    display: inline-block;
+  }
+
+  /* Main Dashboard Container */
+  .dashboard-container {
+    max-width: 1400px;
+    margin: 32px auto;
+    padding: 0 24px;
+  }
+
+  /* Subheader Metric Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .metric-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .metric-value span {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  /* Section Switching Tabs */
+  .tab-container {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+  }
+
+  .analysis-tab {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .analysis-tab:hover {
+    color: var(--brand-primary);
+  }
+
+  .analysis-tab.active-tab {
+    color: var(--brand-primary);
+    font-weight: 700;
+  }
+
+  .analysis-tab.active-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--brand-primary);
+  }
+
+  /* Views Wrapper */
+  .view-panel {
+    display: none;
+  }
+
+  .view-panel.active-view {
+    display: block;
+  }
+
+  /* Two-column layout for Analysis and Quiz */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 992px) {
+    .split-layout {
+      grid-template-columns: 1fr 340px;
+    }
+  }
+
+  /* Cards Styling */
+  .analysis-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+  }
+
+  .card-header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Table Custom Stylings for Data Analysis */
+  .data-table-wrapper {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin: 16px 0;
+  }
+
+  .data-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+    background: #ffffff;
+  }
+
+  .data-matrix-table th {
+    background-color: #f1f5f9;
+    color: var(--text-primary);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .data-matrix-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  .data-matrix-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .code-term {
+    font-family: 'JetBrains Mono', monospace;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .example-block {
+    background-color: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    padding: 12px 16px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+  }
+
+  .example-title {
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 4px;
+  }
+
+  /* Quiz Console Elements */
+  .console-wrapper {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .console-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+  }
+
+  .parameter-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background-color: #f1f5f9;
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+  }
+
+  .source-sentence-box {
+    background: #fafafa;
+    border-left: 4px solid var(--brand-primary);
+    padding: 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 24px;
+  }
+
+  .source-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .source-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+  }
+
+  /* Options Variable Block */
+  .options-variable-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .variable-option-node {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--text-primary);
+    font-family: inherit;
+  }
+
+  .variable-option-node:hover {
+    border-color: var(--brand-primary);
+    background-color: #fafafa;
+  }
+
+  .variable-option-node.node-correct {
+    background-color: var(--success-light) !important;
+    border-color: var(--success) !important;
+    color: #065f46 !important;
+    font-weight: 600;
+  }
+
+  .variable-option-node.node-wrong {
+    background-color: var(--error-light) !important;
+    border-color: var(--error) !important;
+    color: #991b1b !important;
+    font-weight: 600;
+  }
+
+  /* Diagnostic / Analysis Feedback Block */
+  .diagnostic-feedback-panel {
+    margin-top: 24px;
+    padding: 20px;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: none;
+  }
+
+  .diagnostic-verdict {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .diagnostic-explanation {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  /* Sidebar Grid Controls */
+  .control-sidebar-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .matrix-cell-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .matrix-cell {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 0;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .matrix-cell:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+  }
+
+  .matrix-cell.cell-active {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 1px;
+    background: var(--brand-light);
+    color: var(--brand-primary);
+  }
+
+  .matrix-cell.cell-correct {
+    background-color: var(--success);
+    border-color: #059669;
+    color: white;
+  }
+
+  .matrix-cell.cell-wrong {
+    background-color: var(--error);
+    border-color: #dc2626;
+    color: white;
+  }
+
+  /* Navigation Buttons */
+  .navigation-action-row {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .action-btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--border-color);
+    background-color: #ffffff;
+    color: var(--text-secondary);
+  }
+
+  .action-btn:hover:not(:disabled) {
+    background-color: #f1f5f9;
+    color: var(--text-primary);
+  }
+
+  .action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .action-btn-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+  }
+
+  .action-btn-primary:hover:not(:disabled) {
+    background-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  /* Final Report Scoreboard view style */
+  .final-report-box {
+    text-align: center;
+    padding: 48px 24px;
+  }
+
+  .accuracy-radial-mock {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--brand-primary) var(--pct, 0%), #e2e8f0 0);
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 0 16px var(--panel-bg);
+  }
+
+  .accuracy-inner-value {
+    font-size: 32px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-primary);
+    position: absolute;
+  }
+
+  .report-heading {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .report-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+
+  /* Footer Parameters */
+  footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--border-color);
+    background-color: #ffffff;
+    padding: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-navbar">
+    <div class="nav-wrapper">
+      <div class="nav-title-group">
+        <div class="nav-badge">ANALYSIS ENGINE</div>
+        <div class="nav-title">Reported Speech Linguistic Evaluation Engine</div>
+      </div>
+      <div class="developer-meta">
+        👨‍💻 Lead Analyst: <span class="highlighted-name-gold">นายธนกฤต ตันเอี่ยม ม.5/3 เลขที่ 30</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total Core Tasks</div>
+        <div class="metric-value">30 <span>Units</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Completed Items</div>
+        <div class="metric-value" id="metrics-completed">0 <span>/ 30</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Correct Analysis</div>
+        <div class="metric-value" id="metrics-correct" style="color: var(--success);">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Real-time Accuracy</div>
+        <div class="metric-value" id="metrics-accuracy" style="color: var(--brand-primary);">0%</div>
+      </div>
+    </section>
+
+    <div class="tab-container">
+      <button class="analysis-tab active-tab" id="tab-btn-theory" onclick="switchView('theory')">📊 Linguistic Framework (ข้อมูลและโครงสร้างวิเคราะห์)</button>
+      <button class="analysis-tab" id="tab-btn-console" onclick="switchView('console')">💻 Interactive Evaluation Console (ห้องปฏิบัติการตรวจสอบ 30 ข้อ)</button>
+    </div>
+
+    <main class="view-panel active-view" id="view-theory">
+      <div class="analysis-card">
+        <div class="card-header-title">📖 Structural Matrix & Rule Set Mapping</div>
+        <p style="font-size:15px; color: var(--text-secondary); margin-bottom:16px; font-weight:500;">
+          การแปลงโครงสร้างประโยคจากประโยคคำพูดโดยตรง (<span class="code-term">Direct Speech</span>) ไปเป็นประโยครายงานเล่าความต่อ (<span class="code-term">Reported Speech</span>) ประกอบด้วยกลไกการคำนวณและประมวลผลตัวแปรหลัก 3 มิติเชิงระบบอย่างเป็นระบบ ดังนี้:
+        </p>
+
+        <h4 style="margin:20px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 1: Tense Shift (การปรับลดลำดับกาลเวลาถอยหลัง 1 รูปแบบ)</h4>
+        <p style="font-size:14px; color: var(--text-secondary); margin-bottom:8px;">เมื่อกริยานำ (Reporting Verb) เป็นอดีต เช่น <span class="code-term">said</span> หรือ <span class="code-term">told</span> โครงสร้างเวลาภายในประโยคจะถูกเปลี่ยนรูปตามตารางและตัวอย่างดังต่อไปนี้:</p>
+        
+        <div class="data-table-wrapper">
+          <table class="data-matrix-table">
+            <thead>
+              <tr>
+                <th>Direct Speech Structure (V_input)</th>
+                <th>Reported Speech Equivalent (V_output)</th>
+                <th>โครงสร้างและตัวอย่างประโยคคู่ขนาน (Examples)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Present Simple</b><br>(<span class="code-term">V.1</span> / do, does)</td>
+                <td><b>Past Simple</b><br>(<span class="code-term">V.2</span> / did)</td>
+                <td>
+                  <div class="example-block">
+                    <div class="example-title">Example:</div>
+                    <b>Direct:</b> "I <u>love</u> linguistics," he said.<br>
+                    <b>Reported:</b> He said that he <u>loved</u> linguistics.
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><b>Present Continuous</b><br>(<span class="code-term">is/am/are + V.ing</span>)</td>
+                <td><b>Past Continuous</b><br>(<span class="code-term">was/were + V.ing</span>)</td>
+                <td>
+                  <div class="example-block">
+                    <div class="example-title">Example:</div>
+                    <b>Direct:</b> "She <u>is coding</u> right now," Tae said.<br>
+                    <b>Reported:</b> Tae said that she <u>was coding</u> at that time.
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><b>Past Simple</b> (<span class="code-term">V.2</span>)<br><b>Present Perfect</b> (<span class="code-term">has/have+V.3</span>)</td>
+                <td><b>Past Perfect</b><br>(<span class="code-term">had + V.3</span>)</td>
+                <td>
+                  <div class="example-block">
+                    <div class="example-title">Example:</div>
+                    <b>Direct:</b> "We <u>bought</u> a drone yesterday," they remarked.<br>
+                    <b>Reported:</b> They remarked that they <u>had bought</u> a drone the day before.
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><b>Modal Verbs</b><br>(<span class="code-term">will</span> / <span class="code-term">can</span> / <span class="code-term">must</span>)</td>
+                <td><b>Past Modal Equivalent</b><br>(<span class="code-term">would</span> / <span class="code-term">could</span> / <span class="code-term">had to</span>)</td>
+                <td>
+                  <div class="example-block">
+                    <div class="example-title">Example:</div>
+                    <b>Direct:</b> "You <u>must</u> finish the report," the boss said.<br>
+                    <b>Reported:</b> The boss said that I <u>had to</u> finish the report.
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:24px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">⚠️ ข้อยกเว้นพิเศษ: กรณีไม่ต้องเปลี่ยน Tense (No Tense Shift Condition)</h4>
+        <p style="font-size:14px; color: var(--text-secondary); margin-bottom:8px;">ระบบจะไม่ทำการเลื่อน Tense ถอยหลังหากเข้าเงื่อนไขตัวแปรโครงสร้างข้อใดข้อหนึ่งดังนี้:</p>
+        <ul style="margin-left:24px; margin-bottom:16px; font-size:14px; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px;">
+          <li>1. <b>Reporting Verb เป็นปัจจุบันกาล</b> เช่น <span class="code-term">says</span>, <span class="code-term">tells</span>, <span class="code-term">states</span> 
+            <div class="example-block" style="border-left-color: #eab308;">
+              <b>Direct:</b> Ken <u>says</u>, "I <u>am</u> ready." &rarr; <b>Reported:</b> Ken <u>says</u> that he <u>is</u> ready. (Tense คงเดิม)
+            </div>
+          </li>
+          <li>2. <b>เป็นความจริงทางวิทยาศาสตร์หรือสัจธรรมทั่วไป (Universal/Scientific Truths)</b>
+            <div class="example-block" style="border-left-color: #eab308;">
+              <b>Direct:</b> The teacher said, "Water <u>boils</u> at 100°C." &rarr; <b>Reported:</b> The teacher said that water <u>boils</u> at 100°C. (ไม่เปลี่ยนเป็น boiled)
+            </div>
+          </li>
+        </ul>
+
+        <h4 style="margin:24px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 2: Time & Spatial Teleportation (ตัวแปรพิกัดเวลาและสถานที่)</h4>
+        <div class="data-table-wrapper">
+          <table class="data-matrix-table">
+            <thead>
+              <tr>
+                <th>Direct Coordinate Token</th>
+                <th>Reported Transformed Token</th>
+                <th>ตัวอย่างการใช้งานในประโยค (Contextual Example)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="code-term">here</span></td><td><span class="code-term">there</span></td><td>"Put the file <b>here</b>." &rarr; ...told him to put the file <b>there</b>.</td></tr>
+              <tr><td><span class="code-term">now</span></td><td><span class="code-term">then / at that time</span></td><td>"I am busy <b>now</b>." &rarr; ...said she was busy <b>then</b>.</td></tr>
+              <tr><td><span class="code-term">today</span></td><td><span class="code-term">that day</span></td><td>"We leave <b>today</b>." &rarr; ...said they left <b>that day</b>.</td></tr>
+              <tr><td><span class="code-term">yesterday</span></td><td><span class="code-term">the day before / the previous day</span></td><td>"I arrived <b>yesterday</b>." &rarr; ...said he had arrived <b>the previous day</b>.</td></tr>
+              <tr><td><span class="code-term">tomorrow</span></td><td><span class="code-term">the next day / the following day</span></td><td>"See you <b>tomorrow</b>." &rarr; ...said he would see me <b>the next day</b>.</td></tr>
+              <tr><td><span class="code-term">ago</span></td><td><span class="code-term">before</span></td><td>"Three days <b>ago</b>." &rarr; ...explained it happened three days <b>before</b>.</td></tr>
+              <tr><td><span class="code-term">this / these</span></td><td><span class="code-term">that / those</span></td><td>"I like <b>this</b> car." &rarr; ...remarked that he liked <b>that</b> car.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:24px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 3: Special Processing Parameters (กรณีประโยคเงื่อนไขพิเศษ)</h4>
+        <p style="font-size:14px; color: var(--text-secondary); margin-bottom:8px;">
+          <b>A. โครงสร้างประโยคคำถาม (Questions Matrix):</b> กริยานำหน้าจะปรับเปลี่ยนเป็นรูป <span class="code-term">asked</span>, <span class="code-term">inquired</span>, หรือ <span class="code-term">wanted to know</span> ลำดับคำจัดระเบียบโครงสร้างใหม่เสมือนประโยคบอกเล่า (ประธานขึ้นต้นนำหน้าภาคแสดงกริยา) และตัดเครื่องหมายคำถามออก
+        </p>
+        <ul style="margin-left:24px; margin-bottom:16px; font-size:14px; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+          <li>กรณี <span class="code-term">Yes/No Question</span>: ปรับใช้ตัวเชื่อมระบบตัวแปร <span class="code-term">if</span> หรือ <span class="code-term">whether</span>
+            <div class="example-block" style="border-left-color: #10b981;">
+              <b>Direct:</b> "<u>Do you</u> like AI?" he asked. &rarr; <b>Reported:</b> He asked <u>if I liked</u> AI.
+            </div>
+          </li>
+          <li>กรณี <span class="code-term">Wh- Question</span>: ดึงค่าคำแสดงคำถามเดิม (who, what, where, when, how) ทำหน้าที่เชื่อมพิกัดประโยคได้โดยตรง โดยเรียงรูปแบบประธาน + กริยาตามหลัง
+            <div class="example-block" style="border-left-color: #10b981;">
+              <b>Direct:</b> "Where <u>is the server</u>?" she asked. &rarr; <b>Reported:</b> She asked where <u>the server was</u>.
+            </div>
+          </li>
+        </ul>
+        <p style="font-size:14px; color: var(--text-secondary);">
+          <b>B. โครงสร้างคำสั่งและประโยคขอร้อง (Imperative Command Mode):</b> ยุบโครงสร้างเครื่องหมายคำพูดและจัดตำแหน่งตัวแปรด้วยฟังก์ชันสากลนิยม <span class="code-term">told / ordered / asked + บุคคล</span> ตามด้วยกริยาอ้างอิง:
+        </p>
+        <ul style="margin-left:24px; font-size:14px; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+          <li>คำสั่งเชิงบวกให้ปฏิบัติ: ปรับพิกัดคำเชื่อม <span class="code-term">to + V.1</span>
+            <div class="example-block" style="border-left-color: #a855f7;">
+              <b>Direct:</b> "<u>Open</u> the source code," he commanded. &rarr; <b>Reported:</b> He commanded me <u>to open</u> the source code.
+            </div>
+          </li>
+          <li>คำสั่งเชิงลบห้ามปฏิบัติ: ปรับพิกัดคำเชื่อม <span class="code-term">not to + V.1</span>
+            <div class="example-block" style="border-left-color: #a855f7;">
+              <b>Direct:</b> "<u>Don't delete</u> the database," the tech lead warned. &rarr; <b>Reported:</b> The tech lead warned us <u>not to delete</u> the database.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <main class="view-panel" id="view-console">
+      <div class="split-layout">
+        
+        <div id="evaluation-core-node">
+          <div class="console-wrapper">
+            <div class="console-meta-row">
+              <span id="lbl-task-counter" style="font-size: 13px; font-weight:700; color:var(--text-secondary);">DATA ENTRY 01 / 30</span>
+              <span class="parameter-tag" id="lbl-task-parameter">TENSE_SHIFT</span>
+            </div>
+
+            <div class="source-sentence-box">
+              <div class="source-label">Direct Speech Input String:</div>
+              <div class="source-text" id="lbl-task-string">"I write articles for the Daily Planet newspaper," said Clark.</div>
+            </div>
+
+            <div style="font-size:13px; font-weight:600; color:var(--text-secondary); margin-bottom:12px;">Select Analytical Transformation Alternative:</div>
+            <div class="options-variable-list" id="box-options-stack">
+              </div>
+
+            <div class="diagnostic-feedback-panel" id="box-diagnostic-log">
+              <div class="diagnostic-verdict" id="lbl-diagnostic-verdict">VERDICT</div>
+              <div class="diagnostic-explanation" id="lbl-diagnostic-explanation">Explanation data node goes here...</div>
+            </div>
+
+            <div class="navigation-action-row">
+              <button class="action-btn" id="btn-node-prev" onclick="shiftActiveIndex(-1)" disabled>🔀 PREV NODE</button>
+              <button class="action-btn" id="btn-node-next" onclick="shiftActiveIndex(1)">NEXT NODE ⏩</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="control-sidebar-panel">
+          <h4 style="font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">Task Evaluation Tracker</h4>
+          <p style="font-size:12px; color:var(--text-secondary); font-weight:500; margin-bottom:14px;">คลิกเลือกเลขดัชนีระบุพิกัดข้อ เพื่อประเมินผลข้ามข้อสอบได้อิสระ</p>
+          
+          <div class="matrix-cell-grid" id="box-matrix-cell-grid">
+            </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <footer>
+    <p>Reported Speech Linguistic Evaluation Platform © 2026 | System Architecture & Analytics Designed by <span class="highlighted-name-badge">นายธนกฤต ตันเอี่ยม ม.5/3 เลขที่ 30</span></p>
+  </footer>
+
+  <script>
+    // Robust Structural Database Containing 30 Dynamic Analysis Objects
+    const analyticDatasetDB = [
+      {
+        type: "TENSE_SHIFT",
+        q: 'Clark said, "I write articles for the Daily Planet newspaper."',
+        opts: [
+          "Clark said that he wrote articles for the Daily Planet newspaper.",
+          "Clark said that he writes articles for the Daily Planet newspaper.",
+          "Clark said that he had written articles for the Daily Planet newspaper.",
+          "Clark said that he was writing articles for the Daily Planet newspaper."
+        ],
+        ans: 0,
+        why: "ตัวแปรคำกริยานำหลักประโยคคือ 'said' (Past Tense) ส่งผลให้โครงสร้างภายใน Present Simple (<span class='code-term'>write</span>) ต้องผันลดขั้นอดีตเป็น Past Simple (<span class='code-term'>wrote</span>) และเปลี่ยนสรรพนามบุรุษที่ 1 I เป็น he ตามคุณลักษณะผู้พูดต้นทาง"
+      },
+      {
+        type: "PRONOUN_MORPH",
+        q: 'Gwen said to Peter, "I found your camera in the science lab."',
+        opts: [
+          "Gwen told Peter that she found his camera in the science lab.",
+          "Gwen told Peter that she had found his camera in the science lab.",
+          "Gwen told Peter that he had found her camera in the science lab.",
+          "Gwen told Peter that I had found your camera in the science lab."
+        ],
+        ans: 1,
+        why: "โครงสร้างกริยาช่องสองเดิม (<span class='code-term'>found</span>) ต้องจัดระดับการถอยหลังเชิงระบบดิ่งลึกลงไปเป็น Past Perfect (<span class='code-term'>had found</span>) สรรพนามเปลี่ยนรูปตามบุคคล I &rarr; she (Gwen ผู้พูด) และ your &rarr; his (Peter ผู้ฟัง)"
+      },
+      {
+        type: "SPATIAL_SHIFT",
+        q: 'Selina said, "I will steal these diamonds tonight."',
+        opts: [
+          "Selina said that she will steal those diamonds tonight.",
+          "Selina said that she would steal these diamonds that night.",
+          "Selina said that she would steal those diamonds that night.",
+          "Selina said that she stolen those diamonds that night."
+        ],
+        ans: 2,
+        why: "ตัวช่วยกริยาผันเปลี่ยนรูปอดีต <span class='code-term'>will &rarr; would</span> ขณะเดียวกันคำบ่งชี้ตำแหน่งและระบุเวลาต้องปรับพิกัดคู่ขนาน <span class='code-term'>these &rarr; those</span> และ <span class='code-term'>tonight &rarr; that night</span>"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'Bruce asked Tony, "Do you have enough power for your armor?"',
+        opts: [
+          "Bruce asked Tony if he had enough power for his armor.",
+          "Bruce asked Tony did he have enough power for your armor.",
+          "Bruce asked Tony whether he has enough power for his armor.",
+          "Bruce asked Tony if did he have enough power for his armor."
+        ],
+        ans: 0,
+        why: "ประโยคคำถามรูปแบบปิด Yes/No Question ระบบจะทำการแปลงตัวเชื่อมด้วยโทเค็นคำว่า <span class='code-term'>if</span> หรือ <span class='code-term'>whether</span> จัดลำดับโครงสร้างสลับตำแหน่งเป็นบอกเล่าธรรมดาและผันระดับกิริยาถอยเป็นอดีต (<span class='code-term'>had</span>)"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'Logan asked Scott, "Where did you park the X-Jet yesterday?"',
+        opts: [
+          "Logan asked Scott where did he park the X-Jet the day before.",
+          "Logan asked Scott where he had parked the X-Jet the day before.",
+          "Logan asked Scott where he parked the X-Jet yesterday.",
+          "Logan asked Scott that where he had parked the X-Jet the previous day."
+        ],
+        ans: 1,
+        why: "ประโยคคำถามประเภท Wh- ให้ใช้คำเชื่อมพิกัดชุดคำเดิม (<span class='code-term'>where</span>) เรียงประธานตามด้วยคำแสดงกริยา โดยผันลดพิกัดเวลาจากรูปอดีต Past Simple (<span class='code-term'>did park</span>) เป็น Past Perfect (<span class='code-term'>had parked</span>) แก้ไขคำระบุเวลาแวดล้อม <span class='code-term'>yesterday &rarr; the day before</span>"
+      },
+      {
+        type: "IMPERATIVE_CMD",
+        q: 'The Joker ordered his henchmen, "Don\'t look back!"',
+        opts: [
+          "The Joker ordered his henchmen to not look back.",
+          "The Joker ordered his henchmen don't look back.",
+          "The Joker ordered his henchmen not to look back.",
+          "The Joker ordered his henchmen not to looked back."
+        ],
+        ans: 2,
+        why: "ประโยคโครงสร้างคำสั่งห้ามกระทำ (Negative Imperative) จะถูกเปลี่ยนสิทธิ์เป็นสากลนิยมและเรียงลำดับฟังก์ชันด้วยพิกัดเชื่อมประโยคสำเร็จรูปคือ <span class='code-term'>not to + V.1</span> เท่านั้น"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'Mary Jane said, "I am starring in a new theater play next week."',
+        opts: [
+          "Mary Jane said that she was starring in a new theater play the following week.",
+          "Mary Jane said that she is starring in a new theater play the next week.",
+          "Mary Jane said that she had been starring in a new theater play next week.",
+          "Mary Jane said that I was starring in a new theater play the following week."
+        ],
+        ans: 0,
+        why: "Present Continuous (<span class='code-term'>am starring</span>) ผันค่าเวลาถอยสถิตอดีตเป็น Past Continuous (<span class='code-term'>was starring</span>) และตัวบอกกำหนดพิกัดอนาคต <span class='code-term'>next week &rarr; the following week</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'Barry said, "I have already finished running around the city."',
+        opts: [
+          "Barry said that he has already finished running around the city.",
+          "Barry said that he had already finished running around the city.",
+          "Barry said that he already finished running around the city.",
+          "Barry said that she had already finished running around the city."
+        ],
+        ans: 1,
+        why: "กลไกประโยค Present Perfect (<span class='code-term'>have finished</span>) ดิ่งถอยหลังลึกระดับอดีตเชิงซ้อนเป็น Past Perfect (<span class='code-term'>had finished</span>) และประยุกต์ค่าสรรพนามสอดรับผู้ให้ข้อความ"
+      },
+      {
+        type: "MODAL_MODIFIER",
+        q: 'Hal said, "My green ring can create anything I imagine."',
+        opts: [
+          "Hal said that his green ring can create anything he imagined.",
+          "Hal said that my green ring could create anything he imagined.",
+          "Hal said that his green ring could create anything he imagined.",
+          "Hal said that his green ring could create anything he imagines."
+        ],
+        ans: 2,
+        why: "ฟังก์ชันกริยาช่วยโมดอลผันรูปช่องปัจจุบันสู่อดีต <span class='code-term'>can &rarr; could</span> คำคุณศัพท์เจ้าของเปลี่ยนค่าตามบุคคลต้นสาย และกริยาร่วมในประโยคย่อยอย่าง imagine ถอยขั้นกาลเวลาคู่กันเป็น <span class='code-term'>imagined</span>"
+      },
+      {
+        type: "IMPERATIVE_CMD",
+        q: 'Professor X told Logan, "Please focus your mind on the target."',
+        opts: [
+          "Professor X told Logan to focus his mind on the target.",
+          "Professor X told Logan that focus your mind on the target.",
+          "Professor X told Logan please to focus his mind on the target.",
+          "Professor X told Logan to focused his mind on the target."
+        ],
+        ans: 0,
+        why: "ประโยคขอร้องหรือคำสั่งทั่วไป ปรับพิกัดคำเชื่อมทางตรงเป็น <span class='code-term'>to + V.1 Base</span> (<span class='code-term'>to focus</span>) โดยตัดโทเค็นคำแสดงความสุภาพซ้ำซ้อนอย่าง 'Please' ลบออกจากโครงสร้างรายงานต่อ"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'Diana asked the pilot, "What are you doing on this secret island?"',
+        opts: [
+          "Diana asked the pilot what he was doing on that secret island.",
+          "Diana asked the pilot what was he doing on this secret island.",
+          "Diana asked the pilot what he is doing on that secret island.",
+          "Diana asked the pilot if he was doing what on that secret island."
+        ],
+        ans: 0,
+        why: "ใช้พิกัดคำบ่งชี้ชุดเดิม what ย้ายตำแหน่งสิทธิ์ลำดับคำปรับประธานขึ้นหน้านามกริยา (<span class='code-term'>he was doing</span>) และสลับคำระบุตำแหน่งสิ่งของจาก <span class='code-term'>this &rarr; that</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The inspector said, "We checked the bank vault two days ago."',
+        opts: [
+          "The inspector said that they checked the bank vault two days before.",
+          "The inspector said that they had checked the bank vault two days before.",
+          "The inspector said that we had checked the bank vault two days ago.",
+          "The inspector said that they have checked the bank vault two days previous."
+        ],
+        ans: 1,
+        why: "กริยารูปแบบอดีตกาล Past Simple (<span class='code-term'>checked</span>) ปรับลดระดับพิกัดเวลาลงถอยหลังลึกสุดเป็น Past Perfect (<span class='code-term'>had checked</span>) และแปลงคำพิกัดบอกเวลา <span class='code-term'>ago &rarr; before</span>"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'Goku asked Bulma, "Can you repair this dragon radar for me?"',
+        opts: [
+          "Goku asked Bulma if she can repair that dragon radar for him.",
+          "Goku asked Bulma whether she could repair that dragon radar for him.",
+          "Goku asked Bulma that she could repair this dragon radar for him.",
+          "Goku asked Bulma if could she repair that dragon radar for me."
+        ],
+        ans: 1,
+        why: "ประโยคคำถามเงื่อนไขเลือกทิศทาง ใช้คำเชื่อม <span class='code-term'>whether</span> จัดระเบียบเปลี่ยนประธานขึ้นนำหน้าคำกริยาแสดงสิทธิ์ช่องสอง (<span class='code-term'>she could</span>) พ่วงด้วยการเปลี่ยนกรรมผู้รับสารเพื่อความถูกต้อง"
+      },
+      {
+        type: "REPORTING_VERB",
+        q: 'Lois said to Clark, "I am waiting for you at the cafe."',
+        opts: [
+          "Lois told Clark that she was waiting for him at the cafe.",
+          "Lois said Clark that she was waiting for him at the cafe.",
+          "Lois told to Clark that she is waiting for you at the cafe.",
+          "Lois asked Clark that she was waiting for him at the cafe."
+        ],
+        ans: 0,
+        why: "พิกัดคำระบุกริยานำกรณีอ้างอิงถึงบุคคลผู้ฟังโดยตรง 'said to + บุคคล' นิยมเปลี่ยนโครงสร้างยุบประโยคคำศัพท์กลายเป็นโทเค็นกริยา <span class='code-term'>told + บุคคล</span> เพื่อความกระชับ"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The villain laughed, "No one will stop my ultimate machine!"',
+        opts: [
+          "The villain laughed that no one will stop his ultimate machine.",
+          "The villain laughed that no one would stop my ultimate machine.",
+          "The villain laughed that no one would stop his ultimate machine.",
+          "The villain laughed that no one had stopped his ultimate machine."
+        ],
+        ans: 2,
+        why: "ปรับสลับรูปกาลอนาคตเข้าสู่อดีตบอกเล่าซ้อน <span class='code-term'>will &rarr; would</span> และคำระบุการครอบครองสิ่งของแวดล้อม <span class='code-term'>my &rarr; his</span> สอดคล้องตามรูปพรรณประธานผู้พูดหลัก"
+      },
+      {
+        type: "IMPERATIVE_CMD",
+        q: 'The coach yelled at the team, "Run faster!"',
+        opts: [
+          "The coach yelled at the team that run faster.",
+          "The coach yelled at the team to run faster.",
+          "The coach yelled at the team to ran faster.",
+          "The coach yelled at the team should run faster."
+        ],
+        ans: 1,
+        why: "ประโยคคำสั่งในรูปบอกเล่ากระทำตรง ให้เชื่อมด้วยโครงสร้างสากลกระชับ <span class='code-term'>to + V.1 Base</span> (<span class='code-term'>to run</span>)"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'Tintin said, "I have found a strange treasure map inside the book."',
+        opts: [
+          "Tintin said that he has found a strange treasure map inside the book.",
+          "Tintin said that he found a strange treasure map inside the book.",
+          "Tintin said that he had found a strange treasure map inside the book.",
+          "Tintin said that I had found a strange treasure map inside the book."
+        ],
+        ans: 2,
+        why: "ระบบเปลี่ยนรูปกาล Present Perfect (<span class='code-term'>have found</span>) สลับค่าดิ่งลงพิกัดอดีตสมบูรณ์ไกลตัวเป็น Past Perfect (<span class='code-term'>had found</span>)"
+      },
+      {
+        type: "TIME_COORDINATE",
+        q: 'Catwoman said, "I saw the batmobile here an hour ago."',
+        opts: [
+          "Catwoman said that she had seen the batmobile there an hour before.",
+          "Catwoman said that she saw the batmobile here an hour before.",
+          "Catwoman said that she had seen the batmobile there an hour ago.",
+          "Catwoman said that he had seen the batmobile there an hour before."
+        ],
+        ans: 0,
+        why: "วิเคราะห์กริยา V.2 (<span class='code-term'>saw</span>) ต้องถอยลึกเป็น Past Perfect (<span class='code-term'>had seen</span>) พร้อมเปลี่ยนพิกัดอ้างอิงภูมิศาสตร์และเวลา <span class='code-term'>here &rarr; there</span> และ <span class='code-term'>ago &rarr; before</span>"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'The reporter asked, "How did the monster escape from the laboratory?"',
+        opts: [
+          "The reporter asked how did the monster escape from the laboratory.",
+          "The reporter asked how the monster had escaped from the laboratory.",
+          "The reporter asked that how the monster escaped from the laboratory.",
+          "The reporter asked how the monster has escaped from the laboratory."
+        ],
+        ans: 1,
+        why: "ใช้คำเชื่อมดั้งเดิม how จัดรูปตำแหน่งคำเลียนประโยคบอกเล่า และปรับกริยารูปอดีต Past Simple (<span class='code-term'>did escape</span>) ถอยขึ้นขีดสุดเป็น Past Perfect (<span class='code-term'>had escaped</span>)"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'Spiderman said, "I don\'t want to lose another friend."',
+        opts: [
+          "Spiderman said that he doesn't want to lose another friend.",
+          "Spiderman said that he didn't want to lose another friend.",
+          "Spiderman said that he hadn't wanted to lose another friend.",
+          "Spiderman said that I didn't want to lose another friend."
+        ],
+        ans: 1,
+        why: "ปรับฟังก์ชันรูปปฏิเสธปัจจุบันกาล Present Simple (<span class='code-term'>don't want</span>) ถอยกลับไปหนึ่งขั้นเวลาเป็นปฏิเสธในอดีต Past Simple (<span class='code-term'>didn't want</span>)"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'The boy asked the shopkeeper, "Do you sell retro gaming consoles?"',
+        opts: [
+          "The boy asked the shopkeeper if he sold retro gaming consoles.",
+          "The boy asked the shopkeeper did he sell retro gaming consoles.",
+          "The boy asked the shopkeeper if he sells retro gaming consoles.",
+          "The boy asked the shopkeeper whether did he sell retro gaming consoles."
+        ],
+        ans: 0,
+        why: "ประโยคถามคำถามขึ้นกริยาช่วยผันค่าเชื่อมความประยุกต์ด้วยคำว่า <span class='code-term'>if</span> และเรียงประโยคจัดสลับด้านพิกัดคำกริยาถอยเป็นอดีตคู่สรรพนามกรรมพหูพจน์"
+      },
+      {
+        type: "IMPERATIVE_CMD",
+        q: 'The sign on the high-tech door said, "Do not touch the laser wires."',
+        opts: [
+          "The sign on the high-tech door warned visitors to not touch the laser wires.",
+          "The sign on the high-tech door warned visitors not to touch the laser wires.",
+          "The sign on the high-tech door warned visitors not to touched the laser wires.",
+          "The sign on the high-tech door warned visitors that do not touch the laser wires."
+        ],
+        ans: 1,
+        why: "คำสั่งห้ามปฏิบัติงานโดยเด็ดขาด ดำเนินการแปลงรูปข้อความตามสูตรโครงสร้างประโยคอ้างอิงสากลคือพิกัด <span class='code-term'>not to + V.1 Base</span> (<span class='code-term'>not to touch</span>)"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'Robin said, "Batman is analyzing the chemical toxin inside the computer."',
+        opts: [
+          "Robin said that Batman was analyzing the chemical toxin inside the computer.",
+          "Robin said that Batman is analyzing the chemical toxin inside the computer.",
+          "Robin said that Batman had analyzed the chemical toxin inside the computer.",
+          "Robin said that Batman has been analyzing the chemical toxin."
+        ],
+        ans: 0,
+        why: "โครงสร้างบอกกล่าวการกำลังกระทำ Present Continuous (<span class='code-term'>is analyzing</span>) ดำเนินการผันค่าถอยหลังสถิตรูปอดีตเป็น Past Continuous (<span class='code-term'>was analyzing</span>)"
+      },
+      {
+        type: "MODAL_MODIFIER",
+        q: 'Lex Luthor muttered, "Kryptonite must be hidden safely."',
+        opts: [
+          "Lex Luthor muttered that Kryptonite must be hidden safely.",
+          "Lex Luthor muttered that Kryptonite had to be hidden safely.",
+          "Lex Luthor muttered that Kryptonite should be hidden safely.",
+          "Lex Luthor muttered that Kryptonite has to be hidden safely."
+        ],
+        ans: 1,
+        why: "คำช่วยภาคแสดงบ่งชี้การบังคับระดับสูงสุดอย่างคำว่า <span class='code-term'>must</span> เมื่อรายงานเข้าสู่รูปแบบอ้างอิงอดีตเล่าต่อ จะผันเปลี่ยนรูปพิกัดกลายเป็นคำอ้างอิง <span class='code-term'>had to</span>"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'The mayor asked the hero, "When will you return to our city?"',
+        opts: [
+          "The mayor asked the hero when would he return to their city.",
+          "The mayor asked the hero when he would return to their city.",
+          "The mayor asked the hero when he will return to our city.",
+          "The mayor asked the hero if when he would return to their city."
+        ],
+        ans: 1,
+        why: "ใช้คำประธานระบุคำถามตัวเชื่อมดั้งเดิม when จัดพิกัดเรียงสลับสิทธิ์ประธานนำหน้ากริยาช่วยโมดอลลดรูปรูปอดีต (<span class='code-term'>he would return</span>) พร้อมปรับเปลี่ยนคำนามเจ้าของจาก <span class='code-term'>our &rarr; their</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The scientist claimed, "The time machine creates a stable wormhole."',
+        opts: [
+          "The scientist claimed that the time machine created a stable wormhole.",
+          "The scientist claimed that the time machine creates a stable wormhole.",
+          "The scientist claimed that the time machine had created a stable wormhole.",
+          "The scientist claimed that the time machine was creating a stable wormhole."
+        ],
+        ans: 0,
+        why: "ข้อเท็จจริงกระบวนการทำงานทั่วไปในโครงสร้างปัจจุบันกาล Present Simple (<span class='code-term'>creates</span>) ถูกประมวลผลถอยพิกัดหนึ่งช่วงขั้นเวลาสู่ Past Simple (<span class='code-term'>created</span>)"
+      },
+      {
+        type: "VARIABLE_MIX",
+        q: 'Gwen said, "I bought this vintage camera today."',
+        opts: [
+          "Gwen said that she bought that vintage camera that day.",
+          "Gwen said that she had bought this vintage camera that day.",
+          "Gwen said that she had bought that vintage camera that day.",
+          "Gwen said that she has bought that vintage camera today."
+        ],
+        ans: 2,
+        why: "ผันแปรองค์ประกอบร่วมสามรูปแบบ: กริยาอดีต V.2 ผันลึกลงเป็น Past Perfect (<span class='code-term'>had bought</span>), ชี้เจาะจงวัตถุสิ่งของ <span class='code-term'>this &rarr; that</span>, และแปลงเวลารายวัน <span class='code-term'>today &rarr; that day</span>"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'The pilot asked, "Is there any storm heading towards us?"',
+        opts: [
+          "The pilot asked if there was any storm heading towards them.",
+          "The pilot asked was there any storm heading towards them.",
+          "The pilot asked whether there is any storm heading towards us.",
+          "The pilot asked if there had been any storm heading towards us."
+        ],
+        ans: 0,
+        why: "ประโยคถามคำถามขึ้นกริยาช่วยผันค่าเชื่อมความประยุกต์ด้วยคำว่า <span class='code-term'>if</span> และเรียงประโยคจัดสลับด้านพิกัดคำกริยาถอยเป็นอดีตคู่สรรพนามกรรมพหูพจน์"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The commander said, "The soldiers are preparing the shield generators."',
+        opts: [
+          "The commander said that the soldiers were preparing the shield generators.",
+          "The commander said that the soldiers are preparing the shield generators.",
+          "The commander said that the soldiers had prepared the shield generators.",
+          "The commander said that the soldiers been preparing the shield generators."
+        ],
+        ans: 0,
+        why: "รูปกริยากำลังกระทำปัจจุบันของพหูพจน์ are preparing ดำเนินการคำนวณและลดลำดับขั้นรูปแบบเวลาอดีตคู่ขนานเป็น <span class='code-term'>were preparing</span>"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'The sidekick asked, "Who sent this secret coded transmission?"',
+        opts: [
+          "The sidekick asked who sent that secret coded transmission.",
+          "The sidekick asked who had sent that secret coded transmission.",
+          "The sidekick asked who did send this secret coded transmission.",
+          "The sidekick asked that who had sent that secret coded transmission."
+        ],
+        ans: 1,
+        why: "ใช้พิกัดโครงสร้างคำหลัก Who ทำหน้าที่เชื่อมประโยคและจัดระดับผันกริยาจากอดีตช่องที่สองดั้งเดิมส่งผลดิ่งลึกสถิตค่าอดีตสมบูรณ์เป็น Past Perfect (<span class='code-term'>had sent</span>) คู่กับการสลับคำชี้ตำแหน่งวัตถุ <span class='code-term'>this &rarr; that</span>"
+      }
+    ];
+
+    let currentTaskIdx = 0;
+    let analyticsLoggedAnswers = {}; // Mapping of indices to verified values chosen
+
+    function initializeSystemMatrixGrid() {
+      const cellGridAnchor = document.getElementById('box-matrix-cell-grid');
+      cellGridAnchor.innerHTML = "";
+      for (let i = 0; i < analyticDatasetDB.length; i++) {
+        const cellNode = document.createElement('div');
+        cellNode.className = "matrix-cell";
+        cellNode.id = `sys-matrix-cell-${i}`;
+        cellNode.innerText = String(i + 1).padStart(2, '0');
+        cellNode.onclick = () => jumpToTargetMatrixNode(i);
+        cellGridAnchor.appendChild(cellNode);
+      }
+      renderActiveConsoleView();
+    }
+
+    function renderActiveConsoleView() {
+      const activeTaskData = analyticDatasetDB[currentTaskIdx];
+      
+      // Update cell matrix active highlight indicator states
+      document.querySelectorAll('.matrix-cell').forEach((cell, index) => {
+        cell.classList.remove('cell-active');
+        if (index === currentTaskIdx) {
+          cell.classList.add('cell-active');
+        }
+      });
+
+      // Assign core dashboard typography nodes
+      document.getElementById('lbl-task-counter').innerText = `DATA ENTRY ${String(currentTaskIdx + 1).padStart(2, '0')} / ${analyticDatasetDB.length}`;
+      document.getElementById('lbl-task-parameter').innerText = activeTaskData.type;
+      document.getElementById('lbl-task-string').innerText = activeTaskData.q;
+
+      // Draw options variables blocks stacks
+      const stackContainer = document.getElementById('box-options-stack');
+      stackContainer.innerHTML = "";
+      
+      const isNodeAlreadySolved = analyticsLoggedAnswers.hasOwnProperty(currentTaskIdx);
+      const diagnosticLogPanel = document.getElementById('box-diagnostic-log');
+
+      activeTaskData.opts.forEach((optionString, optionIndex) => {
+        const optionBtn = document.createElement('button');
+        optionBtn.className = "variable-option-node";
+        optionBtn.innerText = optionString;
+        
+        if (!isNodeAlreadySolved) {
+          optionBtn.onclick = () => processUserVariableSelection(optionIndex);
+        } else {
+          // Visual node analytics coloring indicators triggers
+          if (optionIndex === activeTaskData.ans) {
+            optionBtn.classList.add('node-correct');
+          } else if (optionIndex === analyticsLoggedAnswers[currentTaskIdx] && analyticsLoggedAnswers[currentTaskIdx] !== activeTaskData.ans) {
+            optionBtn.classList.add('node-wrong');
+          }
+        }
+        stackContainer.appendChild(optionBtn);
+      });
+
+      // Handle visibility configuration metrics on diagnostic feedback panels
+      if (isNodeAlreadySolved) {
+        const savedUserAnswerValue = analyticsLoggedAnswers[currentTaskIdx];
+        const isVerdictSuccess = savedUserAnswerValue === activeTaskData.ans;
+        
+        diagnosticLogPanel.style.display = "block";
+        const verdictHeaderLabel = document.getElementById('lbl-diagnostic-verdict');
+        
+        if (isVerdictSuccess) {
+          verdictHeaderLabel.innerText = "🟢 [DIAGNOSTIC STATUS: VERIFIED] คำตอบถูกต้องสมบูรณ์หลักเกณฑ์ไวยากรณ์";
+          verdictHeaderLabel.style.color = "var(--success)";
+        } else {
+          verdictHeaderLabel.innerText = "🔴 [DIAGNOSTIC STATUS: DEVIATED] ตรวจพบจุดคลาดเคลื่อนเชิงโครงสร้างกาลเวลา";
+          verdictHeaderLabel.style.color = "var(--error)";
+        }
+        document.getElementById('lbl-diagnostic-explanation').innerHTML = `<b>โครงสร้างสรุปรูปประโยคที่ถูกต้อง:</b> ${activeTaskData.opts[activeTaskData.ans]}<br><br><b>บทวิเคราะห์โครงสร้างภาษา (Analytical Breakdown):</b> ${activeTaskData.why}`;
+      } else {
+        diagnosticLogPanel.style.display = "none";
+      }
+
+      // Handle control pagination buttons disabling states triggers
+      document.getElementById('btn-node-prev').disabled = currentTaskIdx === 0;
+      
+      const nextBtnNode = document.getElementById('btn-node-next');
+      if (currentTaskIdx === analyticDatasetDB.length - 1) {
+        nextBtnNode.innerText = "SUBMIT FULL DATA MATRIX 📁";
+        nextBtnNode.classList.add('action-btn-primary');
+      } else {
+        nextBtnNode.innerText = "NEXT NODE ⏩";
+        nextBtnNode.classList.remove('action-btn-primary');
+      }
+    }
+
+    function processUserVariableSelection(selectedOptionIndex) {
+      if (analyticsLoggedAnswers.hasOwnProperty(currentTaskIdx)) return; // Prevent double evaluation overrides
+      
+      analyticsLoggedAnswers[currentTaskIdx] = selectedOptionIndex;
+      const targetQuestionObject = analyticDatasetDB[currentTaskIdx];
+      const isSelectionCorrect = selectedOptionIndex === targetQuestionObject.ans;
+      
+      const targetsMatrixCellElement = document.getElementById(`sys-matrix-cell-${currentTaskIdx}`);
+      if (isSelectionCorrect) {
+        targetsMatrixCellElement.classList.add('cell-correct');
+      } else {
+        targetsMatrixCellElement.classList.add('cell-wrong');
+      }
+
+      // Recalculate operational dashboard counters metrics
+      recalculateDashboardOperationalMetrics();
+      
+      // Update ui layout instantly
+      renderActiveConsoleView();
+    }
+
+    function recalculateDashboardOperationalMetrics() {
+      let absoluteCorrectCounter = 0;
+      let totalCompletedCounter = Object.keys(analyticsLoggedAnswers).length;
+      
+      for (let i = 0; i < analyticDatasetDB.length; i++) {
+        if (analyticsLoggedAnswers.hasOwnProperty(i) && analyticsLoggedAnswers[i] === analyticDatasetDB[i].ans) {
+          absoluteCorrectCounter++;
+        }
+      }
+
+      // Update counters text layers nodes
+      document.getElementById('metrics-completed').innerHTML = `${totalCompletedCounter} <span>/ 30</span>`;
+      document.getElementById('metrics-correct').innerText = absoluteCorrectCounter;
+      
+      let computedAccuracyPct = totalCompletedCounter > 0 ? Math.round((absoluteCorrectCounter / totalCompletedCounter) * 100) : 0;
+      document.getElementById('metrics-accuracy').innerText = `${computedAccuracyPct}%`;
+      
+      return {
+        correct: absoluteCorrectCounter,
+        pct: computedAccuracyPct
+      };
+    }
+
+    function jumpToTargetMatrixNode(targetIndexId) {
+      currentTaskIdx = targetIndexId;
+      renderActiveConsoleView();
+    }
+
+    function shiftActiveIndex(directionVal) {
+      if (directionVal === 1 && currentTaskIdx === analyticDatasetDB.length - 1) {
+        // Final matrix submission triggers full analytical dashboard render
+        compileFinalSystemEvaluationReport();
+        return;
+      }
+      
+      currentTaskIdx += directionVal;
+      if (currentTaskIdx < 0) currentTaskIdx = 0;
+      if (currentTaskIdx >= analyticDatasetDB.length) currentTaskIdx = analyticDatasetDB.length - 1;
+      renderActiveConsoleView();
+    }
+
+    function compileFinalSystemEvaluationReport() {
+      const calculationStats = recalculateDashboardOperationalMetrics();
+      const consoleMainAnchor = document.getElementById('evaluation-core-node');
+      
+      let systematicFeedbackSummary = "";
+      if (calculationStats.pct === 100) { systematicFeedbackSummary = "ขีดความสามารถการวิเคราะห์โครงสร้างภาษาศาสตร์อยู่ในสภาวะสมบูรณ์แบบสูงสุด ไร้ความคลาดเคลื่อนเชิงไวยากรณ์"; }
+      else if (calculationStats.pct >= 80) { systematicFeedbackSummary = "ประสิทธิภาพการตรวจสอบความถูกต้องเกณฑ์โครงสร้างเวลาอยู่ในเกณฑ์ดีเยี่ยม แม่นยำต่อกรณีส่วนใหญ่เชิงระบบ"; }
+      else if (calculationStats.pct >= 60) { systematicFeedbackSummary = "ดัชนีผ่านเกณฑ์ขั้นต่ำเชิงประมวลผล ตรวจพบบางพิกัดตัวแปร Tense หรือกรรมสรรพนามยังเกิดความสับสนแวดล้อม"; }
+      else { systematicFeedbackSummary = "ค่าประสิทธิภาพต่ำกว่าพิกัดมาตรฐานของระบบ แนะนำให้ทบทวนฐานข้อมูลโมดูลโครงสร้างวิเคราะห์ทางด้านซ้ายอย่างละเอียดอีกครั้ง"; }
+
+      consoleMainAnchor.innerHTML = `
+        <div class="console-wrapper final-report-box">
+          <div class="accuracy-radial-mock" style="--pct: ${calculationStats.pct}%">
+            <div class="accuracy-inner-value">${calculationStats.pct}%</div>
+          </div>
+          <h2 class="report-heading">Linguistic Matrix Evaluation Completed</h2>
+          <p class="report-desc">ผลลัพธ์การบันทึกข้อมูลและประมวลผลเสร็จสิ้น สรุปพิกัดค่าความแม่นยำทางระบบไวยากรณ์</p>
+          
+          <div style="background-color:#f1f5f9; padding:20px; border-radius:10px; display:inline-block; margin-bottom:24px; text-align:left; border:1px solid var(--border-color); font-size:14px; color: var(--text-primary); line-height: 1.8;">
+            <b>• ดัชนีบันทึกวิเคราะห์ถูกต้อง:</b> ${calculationStats.correct} จาก 30 พิกัดข้อสอบหลัก<br>
+            <b>• บทสรุปการประเมิน (System Diagnostics Summary):</b> ${systematicFeedbackSummary}<br>
+            <b>• ผู้รับการประเมินวิเคราะห์:</b> <span class="highlighted-name-badge">นายธนกฤต ตันเอี่ยม ม.5/3 เลขที่ 30</span>
+          </div>
+          <br>
+          <button class="action-btn action-btn-primary" onclick="location.reload()">RE-INITIALIZE EVALUATION ENGINE 🔄</button>
+        </div>
+      `;
+    }
+
+    function switchView(targetViewId) {
+      document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active-view'));
+      document.querySelectorAll('.analysis-tab').forEach(tab => tab.classList.remove('active-tab'));
+      
+      if (targetViewId === 'theory') {
+        document.getElementById('view-theory').classList.add('active-view');
+        document.getElementById('tab-btn-theory').classList.add('active-tab');
+      } else {
+        document.getElementById('view-console').classList.add('active-view');
+        document.getElementById('tab-btn-console').classList.add('active-tab');
+      }
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // Initialize core structural functions once the loader context is established
+    window.onload = initializeSystemMatrixGrid;
+  </script>
+</body>
+</html>
