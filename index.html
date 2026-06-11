@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reported Speech Analytical Dashboard</title>
+<title>Reported Speech Analytical Dashboard (60 Tasks)</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -31,6 +31,110 @@
     color: var(--text-primary);
     line-height: 1.6;
     padding: 0;
+  }
+
+  /* ==========================================
+     🆕 INTRO SPLASH SCREEN STYLES
+     ========================================== */
+  #intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a; /* Dark Elegant Theme */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999; /* Stay on top of everything */
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .intro-container {
+    text-align: center;
+    max-width: 650px;
+    padding: 32px;
+    animation: introContainerIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .intro-badge {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1.5px;
+    display: inline-block;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+
+  .intro-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .intro-dev {
+    font-size: 16px;
+    color: #94a3b8;
+    margin-bottom: 40px;
+    font-weight: 500;
+  }
+
+  .intro-dev-name {
+    color: #facc15 !important; /* Premium Gold Accent */
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+    background: rgba(250, 204, 21, 0.08);
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(250, 204, 21, 0.2);
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .intro-progress-track {
+    width: 280px;
+    height: 4px;
+    background: #1e293b;
+    border-radius: 10px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .intro-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #4f46e5, #facc15);
+    border-radius: 10px;
+    animation: simulateLoading 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes simulateLoading {
+    0% { width: 0%; }
+    30% { width: 45%; }
+    70% { width: 85%; }
+    100% { width: 100%; }
+  }
+
+  @keyframes introContainerIn {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
   }
 
   /* Navbar Layout */
@@ -215,7 +319,7 @@
 
   @media (min-width: 992px) {
     .split-layout {
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 380px;
     }
   }
 
@@ -345,7 +449,7 @@
   }
 
   .source-text {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     color: var(--text-primary);
     letter-spacing: -0.2px;
@@ -414,6 +518,7 @@
     font-size: 14px;
     color: var(--text-secondary);
     font-weight: 400;
+    line-height: 1.6;
   }
 
   /* Sidebar Grid Controls */
@@ -427,8 +532,8 @@
 
   .matrix-cell-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
     margin-top: 16px;
   }
 
@@ -437,7 +542,7 @@
     color: #475569;
     border: 1px solid #cbd5e1;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     padding: 10px 0;
     text-align: center;
@@ -551,7 +656,6 @@
     margin-bottom: 24px;
   }
 
-  /* Footer Parameters */
   footer {
     margin-top: 64px;
     border-top: 1px solid var(--border-color);
@@ -566,10 +670,24 @@
 </head>
 <body>
 
+  <div id="intro-screen">
+    <div class="intro-container">
+      <div class="intro-badge">INITIALIZING LINGUISTIC SYSTEM V2.0</div>
+      <h1 class="intro-title">Reported Speech<br>Analytical Evaluation Engine</h1>
+      <p class="intro-dev">
+        System Architect & Core Developer:<br>
+        <span class="intro-dev-name">นายธนกฤต ตันเอี่ยม ม.5/3 เลขที่ 30</span>
+      </p>
+      <div class="intro-progress-track">
+        <div class="intro-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
   <nav class="top-navbar">
     <div class="nav-wrapper">
       <div class="nav-title-group">
-        <div class="nav-badge">ANALYSIS ENGINE</div>
+        <div class="nav-badge">ANALYSIS ENGINE V2.0</div>
         <div class="nav-title">Reported Speech Linguistic Evaluation Engine</div>
       </div>
       <div class="developer-meta">
@@ -583,11 +701,11 @@
     <section class="metrics-grid">
       <div class="metric-card">
         <div class="metric-label">Total Core Tasks</div>
-        <div class="metric-value">30 <span>Units</span></div>
+        <div class="metric-value">60 <span>Units</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">Completed Items</div>
-        <div class="metric-value" id="metrics-completed">0 <span>/ 30</span></div>
+        <div class="metric-value" id="metrics-completed">0 <span>/ 60</span></div>
       </div>
       <div class="metric-card">
         <div class="metric-label">Correct Analysis</div>
@@ -601,14 +719,14 @@
 
     <div class="tab-container">
       <button class="analysis-tab active-tab" id="tab-btn-theory" onclick="switchView('theory')">📊 Linguistic Framework (ข้อมูลและโครงสร้างวิเคราะห์)</button>
-      <button class="analysis-tab" id="tab-btn-console" onclick="switchView('console')">💻 Interactive Evaluation Console (ห้องปฏิบัติการตรวจสอบ 30 ข้อ)</button>
+      <button class="analysis-tab" id="tab-btn-console" onclick="switchView('console')">💻 Interactive Evaluation Console (ห้องปฏิบัติการตรวจสอบ 60 ข้อ)</button>
     </div>
 
     <main class="view-panel active-view" id="view-theory">
       <div class="analysis-card">
         <div class="card-header-title">📖 Structural Matrix & Rule Set Mapping</div>
         <p style="font-size:15px; color: var(--text-secondary); margin-bottom:16px; font-weight:500;">
-          การแปลงโครงสร้างประโยคจากประโยคคำพูดโดยตรง (<span class="code-term">Direct Speech</span>) ไปเป็นประโยครายงานเล่าความต่อ (<span class="code-term">Reported Speech</span>) ประกอบด้วยกลไกการคำนวณและประมวลผลตัวแปรหลัก 3 มิติเชิงระบบอย่างเป็นระบบ ดังนี้:
+          การแปลงโครงสร้างประโยคจากประโยคคำพูดโดยตรง (<span class="code-term">Direct Speech</span>) ไปเป็นประโยครายงานเล่าความต่อ (<span class="code-term">Reported Speech</span>) ประกอบด้วยกลไกการคำนวณและประมวลผลตัวแปรหลัก 5 มิติเชิงระบบอย่างเป็นระบบ ดังนี้:
         </p>
 
         <h4 style="margin:20px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 1: Tense Shift (การปรับลดลำดับกาลเวลาถอยหลัง 1 รูปแบบ)</h4>
@@ -682,7 +800,7 @@
           </li>
           <li>2. <b>เป็นความจริงทางวิทยาศาสตร์หรือสัจธรรมทั่วไป (Universal/Scientific Truths)</b>
             <div class="example-block" style="border-left-color: #eab308;">
-              <b>Direct:</b> The teacher said, "Water <u>boils</u> at 100°C." &rarr; <b>Reported:</b> The teacher said that water <u>boils</u> at 100°C. (ไม่เปลี่ยนเป็น boiled)
+              <b>Direct:</b> The teacher said, "The earth <u>revolves</u> around the sun." &rarr; <b>Reported:</b> The teacher said that the earth <u>revolves</u> around the sun. (คงรูปปัจจุบันไว้เสมอ)
             </div>
           </li>
         </ul>
@@ -703,15 +821,14 @@
               <tr><td><span class="code-term">today</span></td><td><span class="code-term">that day</span></td><td>"We leave <b>today</b>." &rarr; ...said they left <b>that day</b>.</td></tr>
               <tr><td><span class="code-term">yesterday</span></td><td><span class="code-term">the day before / the previous day</span></td><td>"I arrived <b>yesterday</b>." &rarr; ...said he had arrived <b>the previous day</b>.</td></tr>
               <tr><td><span class="code-term">tomorrow</span></td><td><span class="code-term">the next day / the following day</span></td><td>"See you <b>tomorrow</b>." &rarr; ...said he would see me <b>the next day</b>.</td></tr>
-              <tr><td><span class="code-term">ago</span></td><td><span class="code-term">before</span></td><td>"Three days <b>ago</b>." &rarr; ...explained it happened three days <b>before</b>.</td></tr>
               <tr><td><span class="code-term">this / these</span></td><td><span class="code-term">that / those</span></td><td>"I like <b>this</b> car." &rarr; ...remarked that he liked <b>that</b> car.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h4 style="margin:24px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 3: Special Processing Parameters (กรณีประโยคเงื่อนไขพิเศษ)</h4>
+        <h4 style="margin:24px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 3: Questions & Imperatives (กรณีประโยคคำถาม คำสั่ง และขอร้อง)</h4>
         <p style="font-size:14px; color: var(--text-secondary); margin-bottom:8px;">
-          <b>A. โครงสร้างประโยคคำถาม (Questions Matrix):</b> กริยานำหน้าจะปรับเปลี่ยนเป็นรูป <span class="code-term">asked</span>, <span class="code-term">inquired</span>, หรือ <span class="code-term">wanted to know</span> ลำดับคำจัดระเบียบโครงสร้างใหม่เสมือนประโยคบอกเล่า (ประธานขึ้นต้นนำหน้าภาคแสดงกริยา) และตัดเครื่องหมายคำถามออก
+          <b>A. โครงสร้างประโยคคำถาม (Questions Matrix):</b> กริยานำหน้าจะปรับเปลี่ยนเป็นรูป <span class="code-term">asked</span>, <span class="code-term">inquired</span>, หรือ <span class="code-term">wanted to know</span> ลำดับคำจัดระเบียบโครงสร้างใหม่เสมือนประโยคบอกเล่า (ประธาน + กริยา) และตัดเครื่องหมายคำถามออก
         </p>
         <ul style="margin-left:24px; margin-bottom:16px; font-size:14px; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
           <li>กรณี <span class="code-term">Yes/No Question</span>: ปรับใช้ตัวเชื่อมระบบตัวแปร <span class="code-term">if</span> หรือ <span class="code-term">whether</span>
@@ -719,27 +836,53 @@
               <b>Direct:</b> "<u>Do you</u> like AI?" he asked. &rarr; <b>Reported:</b> He asked <u>if I liked</u> AI.
             </div>
           </li>
-          <li>กรณี <span class="code-term">Wh- Question</span>: ดึงค่าคำแสดงคำถามเดิม (who, what, where, when, how) ทำหน้าที่เชื่อมพิกัดประโยคได้โดยตรง โดยเรียงรูปแบบประธาน + กริยาตามหลัง
+          <li>กรณี <span class="code-term">Wh- Question</span>: ดึงค่าคำแสดงคำถามเดิม (who, what, where, when, how) ทำหน้าที่เชื่อมพิกัดประโยคได้โดยตรง
             <div class="example-block" style="border-left-color: #10b981;">
               <b>Direct:</b> "Where <u>is the server</u>?" she asked. &rarr; <b>Reported:</b> She asked where <u>the server was</u>.
             </div>
           </li>
         </ul>
-        <p style="font-size:14px; color: var(--text-secondary);">
-          <b>B. โครงสร้างคำสั่งและประโยคขอร้อง (Imperative Command Mode):</b> ยุบโครงสร้างเครื่องหมายคำพูดและจัดตำแหน่งตัวแปรด้วยฟังก์ชันสากลนิยม <span class="code-term">told / ordered / asked + บุคคล</span> ตามด้วยกริยาอ้างอิง:
-        </p>
-        <ul style="margin-left:24px; font-size:14px; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px; margin-top:6px;">
-          <li>คำสั่งเชิงบวกให้ปฏิบัติ: ปรับพิกัดคำเชื่อม <span class="code-term">to + V.1</span>
-            <div class="example-block" style="border-left-color: #a855f7;">
-              <b>Direct:</b> "<u>Open</u> the source code," he commanded. &rarr; <b>Reported:</b> He commanded me <u>to open</u> the source code.
-            </div>
-          </li>
-          <li>คำสั่งเชิงลบห้ามปฏิบัติ: ปรับพิกัดคำเชื่อม <span class="code-term">not to + V.1</span>
-            <div class="example-block" style="border-left-color: #a855f7;">
-              <b>Direct:</b> "<u>Don't delete</u> the database," the tech lead warned. &rarr; <b>Reported:</b> The tech lead warned us <u>not to delete</u> the database.
-            </div>
-          </li>
-        </ul>
+
+        <h4 style="margin:24px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 4: Advanced Reporting Verbs & Structures (คำกริยานำระดับสูง)</h4>
+        <p style="font-size:14px; color: var(--text-secondary); margin-bottom:8px;">แทนที่จะใช้แค่ <span class="code-term">said</span> หรือ <span class="code-term">told</span> เราสามารถใช้กริยาเฉพาะเจาะจงเพื่อสื่ออารมณ์และจุดประสงค์ที่แท้จริง ซึ่งมักมาพร้อมโครงสร้างเฉพาะตัว:</p>
+        <div class="data-table-wrapper">
+          <table class="data-matrix-table">
+            <thead>
+              <tr>
+                <th>Reporting Pattern</th>
+                <th>Verbs Available</th>
+                <th>ตัวอย่างโครงสร้างเชิงลึก (Advanced Example)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Verb + to + V.1</b></td>
+                <td><span class="code-term">offer</span>, <span class="code-term">promise</span>, <span class="code-term">refuse</span>, <span class="code-term">threaten</span></td>
+                <td>"I will help you," he said. &rarr; He <b>promised to help</b> me.</td>
+              </tr>
+              <tr>
+                <td><b>Verb + Object + to + V.1</b></td>
+                <td><span class="code-term">advise</span>, <span class="code-term">invite</span>, <span class="code-term">remind</span>, <span class="code-term">warn</span></td>
+                <td>"Don't touch the cable," she said. &rarr; She <b>warned me not to touch</b> the cable.</td>
+              </tr>
+              <tr>
+                <td><b>Verb + V.ing / Gerund</b></td>
+                <td><span class="code-term">admit</span>, <span class="code-term">deny</span>, <span class="code-term">suggest</span>, <span class="code-term">regret</span></td>
+                <td>"Let's test the database," Tim said. &rarr; Tim <b>suggested testing</b> the database.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:24px 0 8px; font-size:15px; color:var(--text-primary); font-weight:700;">📍 มิติที่ 5: Exclamations & Wishes Matrix (ประโยคอุทานและแสดงความปรารถนา)</h4>
+        <p style="font-size:14px; color: var(--text-secondary); margin-bottom:6px;"><b>A. ประโยคอุทาน (Exclamations):</b> นิยมแปลงคำกริยานำเป็น <span class="code-term">exclaimed with joy/sorrow/surprise</span> หรือยุบประโยคอุทานให้เป็นประโยคบอกเล่าที่ใช้คำว่า <span class="code-term">very / great</span> มาช่วยขยาย</p>
+        <div class="example-block" style="border-left-color: #ec4899;">
+          <b>Direct:</b> "What a beautiful design!" she said. &rarr; <b>Reported:</b> She exclaimed with admiration that the design was very beautiful.
+        </div>
+        <p style="font-size:14px; color: var(--text-secondary); margin-bottom:6px;"><b>B. ประโยคอวยพร/ปรารถนา (Wishes/Greetings):</b> นิยมใช้กริยานำเฉพาะ เช่น <span class="code-term">wished</span> หรือ <span class="code-term">prayed</span></p>
+        <div class="example-block" style="border-left-color: #ec4899;">
+          <b>Direct:</b> "Good morning, teacher," the student said. &rarr; <b>Reported:</b> The student wished the teacher a good morning.
+        </div>
       </div>
     </main>
 
@@ -749,7 +892,7 @@
         <div id="evaluation-core-node">
           <div class="console-wrapper">
             <div class="console-meta-row">
-              <span id="lbl-task-counter" style="font-size: 13px; font-weight:700; color:var(--text-secondary);">DATA ENTRY 01 / 30</span>
+              <span id="lbl-task-counter" style="font-size: 13px; font-weight:700; color:var(--text-secondary);">DATA ENTRY 01 / 60</span>
               <span class="parameter-tag" id="lbl-task-parameter">TENSE_SHIFT</span>
             </div>
 
@@ -776,7 +919,7 @@
 
         <aside class="control-sidebar-panel">
           <h4 style="font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">Task Evaluation Tracker</h4>
-          <p style="font-size:12px; color:var(--text-secondary); font-weight:500; margin-bottom:14px;">คลิกเลือกเลขดัชนีระบุพิกัดข้อ เพื่อประเมินผลข้ามข้อสอบได้อิสระ</p>
+          <p style="font-size:12px; color:var(--text-secondary); font-weight:500; margin-bottom:14px;">คลิกเลือกตัวเลขระบุพิกัดข้อ เพื่อประเมินผลข้ามข้อได้อย่างอิสระ</p>
           
           <div class="matrix-cell-grid" id="box-matrix-cell-grid">
             </div>
@@ -792,7 +935,7 @@
   </footer>
 
   <script>
-    // Robust Structural Database Containing 30 Dynamic Analysis Objects
+    // FULL COMPREHENSIVE DATA MODEL CONTAINING 60 DISTINCT INTERACTIVE LINGUISTIC OBJECTS
     const analyticDatasetDB = [
       {
         type: "TENSE_SHIFT",
@@ -804,7 +947,7 @@
           "Clark said that he was writing articles for the Daily Planet newspaper."
         ],
         ans: 0,
-        why: "ตัวแปรคำกริยานำหลักประโยคคือ 'said' (Past Tense) ส่งผลให้โครงสร้างภายใน Present Simple (<span class='code-term'>write</span>) ต้องผันลดขั้นอดีตเป็น Past Simple (<span class='code-term'>wrote</span>) และเปลี่ยนสรรพนามบุรุษที่ 1 I เป็น he ตามคุณลักษณะผู้พูดต้นทาง"
+        why: "กริยานำหลักประโยคคือ 'said' (Past Tense) ส่งผลให้โครงสร้างภายใน Present Simple (<span class='code-term'>write</span>) ต้องผันลดขั้นอดีตเป็น Past Simple (<span class='code-term'>wrote</span>) และเปลี่ยนสรรพนาม I เป็น he ตามผู้พูด"
       },
       {
         type: "PRONOUN_MORPH",
@@ -816,7 +959,7 @@
           "Gwen told Peter that I had found your camera in the science lab."
         ],
         ans: 1,
-        why: "โครงสร้างกริยาช่องสองเดิม (<span class='code-term'>found</span>) ต้องจัดระดับการถอยหลังเชิงระบบดิ่งลึกลงไปเป็น Past Perfect (<span class='code-term'>had found</span>) สรรพนามเปลี่ยนรูปตามบุคคล I &rarr; she (Gwen ผู้พูด) และ your &rarr; his (Peter ผู้ฟัง)"
+        why: "โครงสร้างกริยาช่องสองเดิม (<span class='code-term'>found</span>) ต้องจัดระดับการถอยหลังเชิงระบบลงไปเป็น Past Perfect (<span class='code-term'>had found</span>) สรรพนามเปลี่ยนรูปตามบุคคล I &rarr; she และ your &rarr; his"
       },
       {
         type: "SPATIAL_SHIFT",
@@ -840,7 +983,7 @@
           "Bruce asked Tony if did he have enough power for his armor."
         ],
         ans: 0,
-        why: "ประโยคคำถามรูปแบบปิด Yes/No Question ระบบจะทำการแปลงตัวเชื่อมด้วยโทเค็นคำว่า <span class='code-term'>if</span> หรือ <span class='code-term'>whether</span> จัดลำดับโครงสร้างสลับตำแหน่งเป็นบอกเล่าธรรมดาและผันระดับกิริยาถอยเป็นอดีต (<span class='code-term'>had</span>)"
+        why: "ประโยคคำถามรูปแบบปิด Yes/No Question ระบบจะทำการแปลงตัวเชื่อมด้วยคำว่า <span class='code-term'>if</span> หรือ <span class='code-term'>whether</span> จัดลำดับโครงสร้างสลับตำแหน่งเป็นบอกเล่าธรรมดาและผันระดับกิริยาถอยเป็นอดีต (<span class='code-term'>had</span>)"
       },
       {
         type: "WH_QUESTION",
@@ -852,7 +995,7 @@
           "Logan asked Scott that where he had parked the X-Jet the previous day."
         ],
         ans: 1,
-        why: "ประโยคคำถามประเภท Wh- ให้ใช้คำเชื่อมพิกัดชุดคำเดิม (<span class='code-term'>where</span>) เรียงประธานตามด้วยคำแสดงกริยา โดยผันลดพิกัดเวลาจากรูปอดีต Past Simple (<span class='code-term'>did park</span>) เป็น Past Perfect (<span class='code-term'>had parked</span>) แก้ไขคำระบุเวลาแวดล้อม <span class='code-term'>yesterday &rarr; the day before</span>"
+        why: "ประโยคคำถามประเภท Wh- ให้ใช้คำเชื่อมพิกัดชุดคำเดิม (<span class='code-term'>where</span>) เรียงประธานตามด้วยคำแสดงกริยา โดยผันลดพิกัดเวลาจากรูปอดีต Past Simple (<span class='code-term'>did park</span>) เป็น Past Perfect (<span class='code-term'>had parked</span>) แก้ไขเวลา <span class='code-term'>yesterday &rarr; the day before</span>"
       },
       {
         type: "IMPERATIVE_CMD",
@@ -1063,7 +1206,7 @@
         q: 'Robin said, "Batman is analyzing the chemical toxin inside the computer."',
         opts: [
           "Robin said that Batman was analyzing the chemical toxin inside the computer.",
-          "Robin said that Batman is analyzing the chemical toxin inside the computer.",
+          "Robin said $Batman is analyzing the chemical toxin inside the computer.$",
           "Robin said that Batman had analyzed the chemical toxin inside the computer.",
           "Robin said that Batman has been analyzing the chemical toxin."
         ],
@@ -1153,11 +1296,373 @@
         ],
         ans: 1,
         why: "ใช้พิกัดโครงสร้างคำหลัก Who ทำหน้าที่เชื่อมประโยคและจัดระดับผันกริยาจากอดีตช่องที่สองดั้งเดิมส่งผลดิ่งลึกสถิตค่าอดีตสมบูรณ์เป็น Past Perfect (<span class='code-term'>had sent</span>) คู่กับการสลับคำชี้ตำแหน่งวัตถุ <span class='code-term'>this &rarr; that</span>"
+      },
+      
+      // ADDITIONAL 30 DATA INTERACTIVE NODES (TASKS 31 TO 60)
+      {
+        type: "TENSE_SHIFT",
+        q: 'Harry said, "I have been practicing magic all night."',
+        opts: [
+          "Harry said that he has been practicing magic all night.",
+          "Harry said that he had been practicing magic all night.",
+          "Harry said that he was practicing magic all night.",
+          "Harry said that I had been practicing magic all night."
+        ],
+        ans: 1,
+        why: "โครงสร้างกาลเวลา Present Perfect Continuous (<span class='code-term'>have been practicing</span>) เมื่อถูกรายงานต่อในรูปอดีตจะผันถอยหลังเป็น Past Perfect Continuous (<span class='code-term'>had been practicing</span>)"
+      },
+      {
+        type: "MODAL_MODIFIER",
+        q: 'Hermione said, "You must memorize this spell by tonight."',
+        opts: [
+          "Hermione said that I must memorize this spell by tonight.",
+          "Hermione said that I had to memorize that spell by that night.",
+          "Hermione said that you should memorize that spell by that night.",
+          "Hermione said that I have to memorize that spell by that night."
+        ],
+        ans: 1,
+        why: "คำกริยาแสดงข้อบังคับ <span class='code-term'>must &rarr; had to</span> คำชี้เฉพาะเจาะจง <span class='code-term'>this &rarr; that</span> และคำบอกเวลา <span class='code-term'>tonight &rarr; that night</span>"
+      },
+      {
+        type: "UNIVERSAL_TRUTH",
+        q: 'The professor stated, "Light travels faster than sound."',
+        opts: [
+          "The professor stated that light traveled faster than sound.",
+          "The professor stated that light travels faster than sound.",
+          "The professor stated that light had traveled faster than sound.",
+          "The professor stated that light was traveling faster than sound."
+        ],
+        ans: 1,
+        why: "<b>ข้อยกเว้นกฎวิทยาศาสตร์ (Scientific Truth):</b> ข้อเท็จจริงธรรมชาติที่มีความเป็นจริงตลอดเวลา โครงสร้าง Present Simple (<span class='code-term'>travels</span>) จะไม่มีการเลื่อน Tense ถอยหลังเด็ดขาด"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'Arthur asked, "Is the subway station near here?"',
+        opts: [
+          "Arthur asked if the subway station was near there.",
+          "Arthur asked whether the subway station is near here.",
+          "Arthur asked was the subway station near there.",
+          "Arthur asked if was the subway station near there."
+        ],
+        ans: 0,
+        why: "คำถาม Yes/No ใช้ <span class='code-term'>if</span> เป็นคำเชื่อม จัดเรียงลำดับเป็นประโยคบอกเล่า (ประธาน + กริยา) และเปลี่ยนคำชี้ตำแหน่ง <span class='code-term'>here &rarr; there</span> และ <span class='code-term'>is &rarr; was</span>"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'Luna asked, "What time does the train leave?"',
+        opts: [
+          "Luna asked what time does the train leave.",
+          "Luna asked what time the train left.",
+          "Luna asked what time the train had left.",
+          "Luna asked at what time did the train leave."
+        ],
+        ans: 1,
+        why: "คำถาม Wh-Question นำคำเชื่อมเดิมมาเรียงต่อ ตัดกริยาช่วย <span class='code-term'>does</span> ทิ้ง และเปลี่ยนรูปกริยาหลักให้เป็นอดีตช่อง 2 (<span class='code-term'>leave &rarr; left</span>) ตามโครงสร้างบอกเล่าซ้อน"
+      },
+      {
+        type: "IMPERATIVE_CMD",
+        q: 'The police officer shouted to him, "Freeze!"',
+        opts: [
+          "The police officer ordered him that freeze.",
+          "The police officer ordered him freeze.",
+          "The police officer ordered him to freeze.",
+          "The police officer ordered him to froze."
+        ],
+        ans: 2,
+        why: "ประโยคคำสั่งเด็ดขาดใช้กริยานำระดับสูง <span class='code-term'>ordered</span> ตามด้วยกรรม และเชื่อมภาคแสดงเข้าด้วยกันด้วย <span class='code-term'>to + V.1 Base Form</span>"
+      },
+      {
+        type: "MODAL_MODIFIER",
+        q: 'Oliver said, "I cannot find my keys anywhere."',
+        opts: [
+          "Oliver said that he cannot find his keys anywhere.",
+          "Oliver said that he could not find his keys anywhere.",
+          "Oliver said that he couldn't found his keys anywhere.",
+          "Oliver said that I could not find my keys anywhere."
+        ],
+        ans: 1,
+        why: "คำกริยาช่วยเชิงปฏิเสธผันถอยหลังตามสิทธิ์ <span class='code-term'>cannot &rarr; could not</span> และเปลี่ยนคำคุณศัพท์แสดงความเป็นเจ้าของ <span class='code-term'>my &rarr; his</span> ให้สอดคล้องกับโอลิเวอร์"
+      },
+      {
+        type: "VARIABLE_MIX",
+        q: 'Emma told her brother, "I will help you with your homework tomorrow."',
+        opts: [
+          "Emma told her brother that she will help him with his homework tomorrow.",
+          "Emma told her brother that she would help him with his homework the next day.",
+          "Emma told her brother that he would help her with her homework the following day.",
+          "Emma told her brother that she would help you with your homework the next day."
+        ],
+        ans: 1,
+        why: "องค์ประกอบผันรูป: <span class='code-term'>will &rarr; would</span>, สรรพนามกรรม/เจ้าของเปลี่ยนรูปตามบริบทผู้รับฟัง (<span class='code-term'>you &rarr; him</span> / <span class='code-term'>your &rarr; his</span>), และเวลาอนาคต <span class='code-term'>tomorrow &rarr; the next day</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The guide remarked, "This castle was built in the 15th century."',
+        opts: [
+          "The guide remarked that this castle was built in the 15th century.",
+          "The guide remarked that that castle had been built in the 15th century.",
+          "The guide remarked that that castle had built in the 15th century.",
+          "The guide remarked that that castle has been built in the 15th century."
+        ],
+        ans: 1,
+        why: "โครงสร้างประธานถูกกระทำในรูปอดีต Past Simple Passive (<span class='code-term'>was built</span>) ปรับระดับลงไปอีกขั้นเป็น Past Perfect Passive (<span class='code-term'>had been built</span>) พร้อมเปลี่ยน <span class='code-term'>this &rarr; that</span>"
+      },
+      {
+        type: "ADV_REPORTING",
+        q: 'The doctor advised, "Don\'t eat too much sugar."',
+        opts: [
+          "The doctor advised me to not eat too much sugar.",
+          "The doctor advised me not to eat too much sugar.",
+          "The doctor advised me that do not eat too much sugar.",
+          "The doctor advised me not to ate too much sugar."
+        ],
+        ans: 1,
+        why: "เมื่อใช้กริยานำระดับสูงแสดงการแนะนำเชิงปฏิเสธอย่าง <span class='code-term'>advised + object</span> โครงสร้างที่ถูกต้องสมบูรณ์ต้องต่อท้ายด้วยพิกัดเชื่อม <span class='code-term'>not to + V.1</span>"
+      },
+      {
+        type: "MODAL_MODIFIER",
+        q: 'Nesta said, "I may join the online seminar this evening."',
+        opts: [
+          "Nesta said that she may join the online seminar that evening.",
+          "Nesta said that she might join the online seminar this evening.",
+          "Nesta said that she might join the online seminar that evening.",
+          "Nesta said that she might have joined the online seminar that evening."
+        ],
+        ans: 2,
+        why: "ตัวช่วยแสดงความเป็นไปได้เปลี่ยนรูปอดีต <span class='code-term'>may &rarr; might</span> และตัวชี้วัดระยะพิกัดเวลาใกล้-ไกลเปลี่ยนรูปจาก <span class='code-term'>this &rarr; that</span>"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'Fred asked George, "Where are you going for the weekend?"',
+        opts: [
+          "Fred asked George where he was going for the weekend.",
+          "Fred asked George where was he going for the weekend.",
+          "Fred asked George where he is going for the weekend.",
+          "Fred asked George if where he was going for the weekend."
+        ],
+        ans: 0,
+        why: "ดึงตัวเชื่อมคำหลัก 'where' จัดระเบียบผันคำเลียนแบบประโยคบอกเล่า ย้ายประธานขึ้นหน้า และผันกริยาจาก Present Continuous สู่ Past Continuous (<span class='code-term'>he was going</span>)"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'Percy said, "I have already sent the monthly status report."',
+        opts: [
+          "Percy said that he has already sent the monthly status report.",
+          "Percy said that he had already sent the monthly status report.",
+          "Percy said that he already sent the monthly status report.",
+          "Percy said that I had already sent the monthly status report."
+        ],
+        ans: 1,
+        why: "ประโยค Present Perfect (<span class='code-term'>have sent</span>) ปรับขั้นสถิตพิกัดความลึกเวลาขึ้นไปเป็นรูปอดีตสมบูรณ์แบบ Past Perfect (<span class='code-term'>had sent</span>) เสมอตามระบบควบคุม"
+      },
+      {
+        type: "TIME_COORDINATE",
+        q: 'The client said, "I am reviewing the dashboard design right now."',
+        opts: [
+          "The client said that he is reviewing the dashboard design right now.",
+          "The client said that he was reviewing the dashboard design then.",
+          "The client said that he was reviewing the dashboard design right now.",
+          "The client said that she had reviewed the dashboard design at that time."
+        ],
+        ans: 1,
+        why: "เปลี่ยนรูปกาลเวลาภาคแสดงถอยหลัง (<span class='code-term'>am reviewing &rarr; was reviewing</span>) พร้อมทั้งเปลี่ยนคำบอกสถานการณ์ปัจจุบันทันด่วนอย่าง <span class='code-term'>right now &rarr; then หรือ at that time</span>"
+      },
+      {
+        type: "TIME_COORDINATE",
+        q: 'Cedric said, "I visited the museum two weeks ago."',
+        opts: [
+          "Cedric said that he visited the museum two weeks before.",
+          "Cedric said that he had visited the museum two weeks ago.",
+          "Cedric said that he had visited the museum two weeks before.",
+          "Cedric said that he has visited the museum two weeks previous."
+        ],
+        ans: 2,
+        why: "กริยาอดีต V.2 (<span class='code-term'>visited</span>) เปลี่ยนพิกัดเชิงเวลาให้ลึกขึ้นเป็นรูปประโยค Past Perfect (<span class='code-term'>had visited</span>) และแก้โทเค็นคำบอกเวลา <span class='code-term'>ago &rarr; before</span>"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'The instructor asked, "Do you understand the database schema?"',
+        opts: [
+          "The instructor asked if I understood the database schema.",
+          "The instructor asked did I understand the database schema.",
+          "The instructor asked whether I understand the database schema.",
+          "The instructor asked if did I understand the database schema."
+        ],
+        ans: 0,
+        why: "ตัดโครงสร้างคำกริยาช่วยถามออก ใช้ตัวประยุกต์เชื่อมความ <span class='code-term'>if</span> และเปลี่ยนคำกริยาหลักให้อยู่ในโครงสร้างอดีตช่อง 2 (<span class='code-term'>understand &rarr; understood</span>)"
+      },
+      {
+        type: "IMPERATIVE_CMD",
+        q: 'The manager ordered, "Submit the source code before 5 PM."',
+        opts: [
+          "The manager ordered that submit the source code before 5 PM.",
+          "The manager ordered to submit the source code before 5 PM.",
+          "The manager ordered to submitted the source code before 5 PM.",
+          "The manager ordered us submit the source code before 5 PM."
+        ],
+        ans: 1,
+        why: "ประโยคสั่งการเชิงบอกเล่าทั่วไป ใช้คำเชื่อมรูปแบบสากล <span class='code-term'>to + V.1 Base Form</span> (<span class='code-term'>to submit</span>) เข้ามาทดแทนเครื่องหมายอัญประกาศได้ทันที"
+      },
+      {
+        type: "SPATIAL_SHIFT",
+        q: 'Ginny said, "I don\'t have any backup files here."',
+        opts: [
+          "Ginny said that she didn't have any backup files here.",
+          "Ginny said that she doesn't have any backup files there.",
+          "Ginny said that she didn't have any backup files there.",
+          "Ginny said that I didn't have any backup files there."
+        ],
+        ans: 2,
+        why: "ผันแปรองค์ประกอบสองรูปแบบพร้อมกัน: กริยาปฏิเสธปัจจุบันเปลี่ยนเป็นอดีต (<span class='code-term'>don't &rarr; didn't</span>) และแปลงตัวพิกัดอ้างอิงสถานที่จาก <span class='code-term'>here &rarr; there</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The scientist noted, "The chemical reaction produces carbon dioxide."',
+        opts: [
+          "The scientist noted that the chemical reaction produced carbon dioxide.",
+          "The scientist noted that the chemical reaction produces carbon dioxide.",
+          "The scientist noted that the chemical reaction had produced carbon dioxide.",
+          "The scientist noted that the chemical reaction was producing carbon dioxide."
+        ],
+        ans: 0,
+        why: "คำชี้แจงทั่วไปในสมมติฐานหรือพฤติกรรมสารเคมีในแล็บ (ยกเว้นกรณีสัจธรรมสากลคงที่) จะผันตามกฎปกติจากรูป Present Simple ไปเป็น Past Simple (<span class='code-term'>produced</span>)"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'Cho asked, "Will the flight be delayed due to the storm?"',
+        opts: [
+          "Cho asked if the flight will be delayed due to the storm.",
+          "Cho asked whether the flight would be delayed due to the storm.",
+          "Cho asked would the flight be delayed due to the storm.",
+          "Cho asked that the flight would be delayed due to the storm."
+        ],
+        ans: 1,
+        why: "ประโยคถามคำถามขึ้นกริยาช่วยอนาคต ใช้ตัวประยุกต์ความอ้างอิงเลือกทางเลือก <span class='code-term'>whether</span> และสลับพิกัดจัดรูปเป็นบอกเล่าโดยลดระดับกริยาช่วย <span class='code-term'>will &rarr; would</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The system alert said, "Your password has expired."',
+        opts: [
+          "The system alert said that your password had expired.",
+          "The system alert said that his password has expired.",
+          "The system alert said that my password had expired.",
+          "The system alert said that my password expired."
+        ],
+        ans: 2,
+        why: "ประโยคแจ้งเตือนระบบทำการแปลงค่าจากสรรพนามมุมมองผู้ใช้งาน (<span class='code-term'>Your &rarr; my</span>) ควบคู่ไปกับการเลื่อนสิทธิ์ Tense ถอยหลัง (<span class='code-term'>has expired &rarr; had expired</span>)"
+      },
+      {
+        type: "VARIABLE_MIX",
+        q: 'The user complained, "The app keeps crashing today."',
+        opts: [
+          "The user complained that the app kept crashing today.",
+          "The user complained that the app keeps crashing that day.",
+          "The user complained that the app kept crashing that day.",
+          "The user complained that the app had kept crashing that day."
+        ],
+        ans: 2,
+        why: "กริยาช่องที่ 1 (<span class='code-term'>keeps</span>) ผันเป็นอดีตช่อง 2 (<span class='code-term'>kept</span>) ร่วมกับการเปลี่ยนคำบอกพิกัดเวลาปัจจุบันเป็นพิกัดอดีตอ้างอิงเล่าความ <span class='code-term'>today &rarr; that day</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The teacher asked the student, "Why were you absent yesterday?"',
+        opts: [
+          "The teacher asked the student why he was absent the day before.",
+          "The teacher asked the student why he had been absent the day before.",
+          "The teacher asked the student why had he been absent the previous day.",
+          "The teacher asked the student that why he had been absent yesterday."
+        ],
+        ans: 1,
+        why: "คำถาม Wh-Question ที่กริยาหลักเดิมเป็นอดีต Past Simple (<span class='code-term'>were</span>) ระบบจะคำนวณและดีดถอยหลังไปอยู่ที่ชั้น Past Perfect (<span class='code-term'>had been</span>) และเปลี่ยน <span class='code-term'>yesterday &rarr; the day before</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The developer said, "I am going to deploy the update tonight."',
+        opts: [
+          "The developer said that he is going to deploy the update that night.",
+          "The developer said that he was going to deploy the update tonight.",
+          "The developer said that he was going to deploy the update that night.",
+          "The developer said that I was going to deploy the update that night."
+        ],
+        ans: 2,
+        why: "โครงสร้างวางแผนอนาคตด้วยรูป Continuous ผันสิทธิ์กริยาช่วยแสดงความเป็นอดีตเล่าความต่อ (<span class='code-term'>am &rarr; was</span>) และเปลี่ยน <span class='code-term'>tonight &rarr; that night</span>"
+      },
+      {
+        type: "IMPERATIVE_CMD",
+        q: 'The security guard warned, "Do not cross this line."',
+        opts: [
+          "The security guard warned us to not cross this line.",
+          "The security guard warned us not to cross that line.",
+          "The security guard warned us not to crossed that line.",
+          "The security guard warned us that do not cross that line."
+        ],
+        ans: 1,
+        why: "คำสั่งห้ามกระทำแปลงเป็นโครงสร้างรายงานเล่าความต่อด้วยรูปแบบ <span class='code-term'>not to + V.1 Base Form</span> เสมอ โดยไม่ลืมที่จะปรับเปลี่ยนคำระบุตำแหน่งสิ่งของใกล้ตัวให้ไกลตัว <span class='code-term'>this &rarr; that</span>"
+      },
+      {
+        type: "MODAL_MODIFIER",
+        q: 'Bill said, "I used to play arcade games when I was young."',
+        opts: [
+          "Bill said that he used to play arcade games when he was young.",
+          "Bill said that he used to play arcade games when he had been young.",
+          "Bill said that he had used to play arcade games when he was young.",
+          "Bill said that I used to play arcade games when I was young."
+        ],
+        ans: 0,
+        why: "<b>ข้อยกเว้นโครงสร้างนิสัยในอดีต:</b> คำกริยาช่วยกึ่งโมดอลอย่าง <span class='code-term'>used to</span> จะคงรูปเดิมไว้เสมอเมื่อแปลงประโยค ไม่มีการผันหรือถอยหลัง Tense ซ้ำซ้อนอีก"
+      },
+      {
+        type: "YES_NO_QUESTION",
+        q: 'Fleur asked, "Can we schedule a meeting for next Monday?"',
+        opts: [
+          "Fleur asked if they can schedule a meeting for next Monday.",
+          "Fleur asked whether they could schedule a meeting for the following Monday.",
+          "Fleur asked did they could schedule a meeting for the next Monday.",
+          "Fleur asked if could they schedule a meeting for the following Monday."
+        ],
+        ans: 1,
+        why: "เชื่อมประโยคถามปิดด้วยคำว่า <span class='code-term'>whether</span> จัดลำดับประธานขึ้นหน้า ผันคำช่วยโมดอลสู่รูปอดีต <span class='code-term'>can &rarr; could</span> และปรับค่าระบุเป้าหมายอนาคตจาก <span class='code-term'>next Monday &rarr; the following Monday</span>"
+      },
+      {
+        type: "TENSE_SHIFT",
+        q: 'The author mentioned, "I wrote the first chapter in Paris."',
+        opts: [
+          "The author mentioned that he wrote the first chapter in Paris.",
+          "The author mentioned that he had written the first chapter in Paris.",
+          "The author mentioned that she has written the first chapter in Paris.",
+          "The author mentioned that I had written the first chapter in Paris."
+        ],
+        ans: 1,
+        why: "กริยาหลักระบุเนื้อความเหตุการณ์อดีตช่องที่ 2 (<span class='code-term'>wrote</span>) ได้รับสิทธิ์จัดเรียงระนาบเวลาถอยหลังจมดิ่งลงไปสู่โครงสร้างกาลเวลาสมบูรณ์อย่าง Past Perfect (<span class='code-term'>had written</span>)"
+      },
+      {
+        type: "WH_QUESTION",
+        q: 'The support agent asked, "What is your ticket number?"',
+        opts: [
+          "The support agent asked what my ticket number was.",
+          "The support agent asked what was my ticket number.",
+          "The support agent asked what is your ticket number.",
+          "The support agent asked if what my ticket number was."
+        ],
+        ans: 0,
+        why: "คำถาม Wh-Question จัดตำแหน่งคำใหม่ให้เป็นรูปประโยคบอกเล่า โดยย้ายกริยาไปอยู่ท้ายประโยคหลังคำนามประธานและผันเป็นรูปอดีต (<span class='code-term'>what my ticket number was</span>)"
+      },
+      {
+        type: "ADV_REPORTING",
+        q: 'The child cheered, "We won the robotics match!"',
+        opts: [
+          "The child cheered that we had won the robotics match.",
+          "The child exclaimed with joy that they had won the robotics match.",
+          "The child explained that they won the robotics match.",
+          "The child exclaims with joy that they won the robotics match."
+        ],
+        ans: 1,
+        why: "<b>การแปลงรูปประโยคอุทานระดับสูง (Advanced Exclamations):</b> ใช้คำกริยานำทางเฉพาะ <span class='code-term'>exclaimed with joy</span> เพื่อถ่ายทอดอารมณ์ความดีใจของเด็ก และผันสิทธิ์รูปเวลา <span class='code-term'>won &rarr; had won</span>"
       }
     ];
 
     let currentTaskIdx = 0;
-    let analyticsLoggedAnswers = {}; // Mapping of indices to verified values chosen
+    let analyticsLoggedAnswers = {};
 
     function initializeSystemMatrixGrid() {
       const cellGridAnchor = document.getElementById('box-matrix-cell-grid');
@@ -1176,7 +1681,6 @@
     function renderActiveConsoleView() {
       const activeTaskData = analyticDatasetDB[currentTaskIdx];
       
-      // Update cell matrix active highlight indicator states
       document.querySelectorAll('.matrix-cell').forEach((cell, index) => {
         cell.classList.remove('cell-active');
         if (index === currentTaskIdx) {
@@ -1184,12 +1688,10 @@
         }
       });
 
-      // Assign core dashboard typography nodes
       document.getElementById('lbl-task-counter').innerText = `DATA ENTRY ${String(currentTaskIdx + 1).padStart(2, '0')} / ${analyticDatasetDB.length}`;
       document.getElementById('lbl-task-parameter').innerText = activeTaskData.type;
       document.getElementById('lbl-task-string').innerText = activeTaskData.q;
 
-      // Draw options variables blocks stacks
       const stackContainer = document.getElementById('box-options-stack');
       stackContainer.innerHTML = "";
       
@@ -1204,7 +1706,6 @@
         if (!isNodeAlreadySolved) {
           optionBtn.onclick = () => processUserVariableSelection(optionIndex);
         } else {
-          // Visual node analytics coloring indicators triggers
           if (optionIndex === activeTaskData.ans) {
             optionBtn.classList.add('node-correct');
           } else if (optionIndex === analyticsLoggedAnswers[currentTaskIdx] && analyticsLoggedAnswers[currentTaskIdx] !== activeTaskData.ans) {
@@ -1214,7 +1715,6 @@
         stackContainer.appendChild(optionBtn);
       });
 
-      // Handle visibility configuration metrics on diagnostic feedback panels
       if (isNodeAlreadySolved) {
         const savedUserAnswerValue = analyticsLoggedAnswers[currentTaskIdx];
         const isVerdictSuccess = savedUserAnswerValue === activeTaskData.ans;
@@ -1223,10 +1723,10 @@
         const verdictHeaderLabel = document.getElementById('lbl-diagnostic-verdict');
         
         if (isVerdictSuccess) {
-          verdictHeaderLabel.innerText = "🟢 [DIAGNOSTIC STATUS: VERIFIED] คำตอบถูกต้องสมบูรณ์หลักเกณฑ์ไวยากรณ์";
+          verdictHeaderLabel.innerText = "🟢 [DIAGNOSTIC STATUS: VERIFIED] คำตอบถูกต้องสมบูรณ์ตามหลักเกณฑ์ไวยากรณ์";
           verdictHeaderLabel.style.color = "var(--success)";
         } else {
-          verdictHeaderLabel.innerText = "🔴 [DIAGNOSTIC STATUS: DEVIATED] ตรวจพบจุดคลาดเคลื่อนเชิงโครงสร้างกาลเวลา";
+          verdictHeaderLabel.innerText = "🔴 [DIAGNOSTIC STATUS: DEVIATED] ตรวจพบจุดคลาดเคลื่อนเชิงโครงสร้างระบบ";
           verdictHeaderLabel.style.color = "var(--error)";
         }
         document.getElementById('lbl-diagnostic-explanation').innerHTML = `<b>โครงสร้างสรุปรูปประโยคที่ถูกต้อง:</b> ${activeTaskData.opts[activeTaskData.ans]}<br><br><b>บทวิเคราะห์โครงสร้างภาษา (Analytical Breakdown):</b> ${activeTaskData.why}`;
@@ -1234,7 +1734,6 @@
         diagnosticLogPanel.style.display = "none";
       }
 
-      // Handle control pagination buttons disabling states triggers
       document.getElementById('btn-node-prev').disabled = currentTaskIdx === 0;
       
       const nextBtnNode = document.getElementById('btn-node-next');
@@ -1248,7 +1747,7 @@
     }
 
     function processUserVariableSelection(selectedOptionIndex) {
-      if (analyticsLoggedAnswers.hasOwnProperty(currentTaskIdx)) return; // Prevent double evaluation overrides
+      if (analyticsLoggedAnswers.hasOwnProperty(currentTaskIdx)) return;
       
       analyticsLoggedAnswers[currentTaskIdx] = selectedOptionIndex;
       const targetQuestionObject = analyticDatasetDB[currentTaskIdx];
@@ -1261,10 +1760,7 @@
         targetsMatrixCellElement.classList.add('cell-wrong');
       }
 
-      // Recalculate operational dashboard counters metrics
       recalculateDashboardOperationalMetrics();
-      
-      // Update ui layout instantly
       renderActiveConsoleView();
     }
 
@@ -1278,8 +1774,7 @@
         }
       }
 
-      // Update counters text layers nodes
-      document.getElementById('metrics-completed').innerHTML = `${totalCompletedCounter} <span>/ 30</span>`;
+      document.getElementById('metrics-completed').innerHTML = `${totalCompletedCounter} <span>/ 60</span>`;
       document.getElementById('metrics-correct').innerText = absoluteCorrectCounter;
       
       let computedAccuracyPct = totalCompletedCounter > 0 ? Math.round((absoluteCorrectCounter / totalCompletedCounter) * 100) : 0;
@@ -1298,7 +1793,6 @@
 
     function shiftActiveIndex(directionVal) {
       if (directionVal === 1 && currentTaskIdx === analyticDatasetDB.length - 1) {
-        // Final matrix submission triggers full analytical dashboard render
         compileFinalSystemEvaluationReport();
         return;
       }
@@ -1314,10 +1808,10 @@
       const consoleMainAnchor = document.getElementById('evaluation-core-node');
       
       let systematicFeedbackSummary = "";
-      if (calculationStats.pct === 100) { systematicFeedbackSummary = "ขีดความสามารถการวิเคราะห์โครงสร้างภาษาศาสตร์อยู่ในสภาวะสมบูรณ์แบบสูงสุด ไร้ความคลาดเคลื่อนเชิงไวยากรณ์"; }
-      else if (calculationStats.pct >= 80) { systematicFeedbackSummary = "ประสิทธิภาพการตรวจสอบความถูกต้องเกณฑ์โครงสร้างเวลาอยู่ในเกณฑ์ดีเยี่ยม แม่นยำต่อกรณีส่วนใหญ่เชิงระบบ"; }
-      else if (calculationStats.pct >= 60) { systematicFeedbackSummary = "ดัชนีผ่านเกณฑ์ขั้นต่ำเชิงประมวลผล ตรวจพบบางพิกัดตัวแปร Tense หรือกรรมสรรพนามยังเกิดความสับสนแวดล้อม"; }
-      else { systematicFeedbackSummary = "ค่าประสิทธิภาพต่ำกว่าพิกัดมาตรฐานของระบบ แนะนำให้ทบทวนฐานข้อมูลโมดูลโครงสร้างวิเคราะห์ทางด้านซ้ายอย่างละเอียดอีกครั้ง"; }
+      if (calculationStats.pct === 100) { systematicFeedbackSummary = "ยอดเยี่ยมระดับอัจฉริยะ! ขีดความสามารถการวิเคราะห์โครงสร้างภาษาศาสตร์อยู่ในสภาวะสมบูรณ์แบบสูงสุด 100% ไร้ความคลาดเคลื่อนเชิงระบบ"; }
+      else if (calculationStats.pct >= 80) { systematicFeedbackSummary = "ประสิทธิภาพการตรวจสอบความถูกต้องเกณฑ์โครงสร้างเวลาและตำแหน่งจัดอยู่ในเกณฑ์ดีเยี่ยม แม่นยำสูงมากเชิงระบบ"; }
+      else if (calculationStats.pct >= 60) { systematicFeedbackSummary = "ดัชนีผ่านเกณฑ์ขั้นต่ำเชิงประมวลผล ตรวจพบบางพิกัดตัวแปรโครงสร้างประโยคระดับสูงหรือคำกริยานำพิเศษยังเกิดความสับสน"; }
+      else { systematicFeedbackSummary = "ค่าประสิทธิภาพวิเคราะห์ต่ำกว่าพิกัดมาตรฐานระบบ แนะนำให้ศึกษาฐานข้อมูลโมดูลโครงสร้างวิเคราะห์ (Linguistic Framework) อย่างละเอียดใหม่อีกครั้ง"; }
 
       consoleMainAnchor.innerHTML = `
         <div class="console-wrapper final-report-box">
@@ -1325,12 +1819,12 @@
             <div class="accuracy-inner-value">${calculationStats.pct}%</div>
           </div>
           <h2 class="report-heading">Linguistic Matrix Evaluation Completed</h2>
-          <p class="report-desc">ผลลัพธ์การบันทึกข้อมูลและประมวลผลเสร็จสิ้น สรุปพิกัดค่าความแม่นยำทางระบบไวยากรณ์</p>
+          <p class="report-desc">ผลลัพธ์การบันทึกข้อมูลและประมวลผลพิกัดข้อสอบทั้ง 60 ข้อ เสร็จสิ้นสมบูรณ์</p>
           
           <div style="background-color:#f1f5f9; padding:20px; border-radius:10px; display:inline-block; margin-bottom:24px; text-align:left; border:1px solid var(--border-color); font-size:14px; color: var(--text-primary); line-height: 1.8;">
-            <b>• ดัชนีบันทึกวิเคราะห์ถูกต้อง:</b> ${calculationStats.correct} จาก 30 พิกัดข้อสอบหลัก<br>
-            <b>• บทสรุปการประเมิน (System Diagnostics Summary):</b> ${systematicFeedbackSummary}<br>
-            <b>• ผู้รับการประเมินวิเคราะห์:</b> <span class="highlighted-name-badge">นายธนกฤต ตันเอี่ยม ม.5/3 เลขที่ 30</span>
+            <b>• จำนวนข้อที่บันทึกถูกต้อง:</b> ${calculationStats.correct} จากทั้งหมด 60 พิกัดภารกิจหลัก<br>
+            <b>• บทสรุปการประเมิน (System Diagnostics Summary):</b> <span style="font-weight:700; color:var(--brand-primary);">${systematicFeedbackSummary}</span><br>
+            <b>• ผู้ตรวจสอบและประเมินระบบ:</b> <span class="highlighted-name-badge">นายธนกฤต ตันเอี่ยม ม.5/3 เลขที่ 30</span>
           </div>
           <br>
           <button class="action-btn action-btn-primary" onclick="location.reload()">RE-INITIALIZE EVALUATION ENGINE 🔄</button>
@@ -1352,8 +1846,24 @@
       window.scrollTo({top: 0, behavior: 'smooth'});
     }
 
-    // Initialize core structural functions once the loader context is established
-    window.onload = initializeSystemMatrixGrid;
+    // ==========================================
+    // 🆕 INITIALIZER LOGIC WITH TIMED INTRO SCREEN HIDE
+    // ==========================================
+    window.onload = function() {
+      // 1. Initialize core system questions data nodes
+      initializeSystemMatrixGrid();
+      
+      // 2. Control Intro Screen Animation Fadeout Lifecycle
+      setTimeout(() => {
+        const introOverlay = document.getElementById('intro-screen');
+        introOverlay.classList.add('hide'); // Triggers CSS opacity fade
+        
+        // Remove completely from memory after 800ms transition to prevent overhead
+        setTimeout(() => {
+          introOverlay.remove();
+        }, 800);
+      }, 2400); // Intro screen displays for ~2.4 seconds
+    };
   </script>
 </body>
 </html>
